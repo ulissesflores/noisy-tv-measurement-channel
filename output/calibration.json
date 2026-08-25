@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.1",
+  "family": "calibration_protocol",
+  "pairing": "consecutive",
+  "corpora": {
+    "vault": "data/frozen/corpus_e4_vault.jsonl",
+    "null": "data/frozen/corpus_e1.jsonl",
+    "content": "data/frozen/corpus_e4_probes.jsonl",
+    "n_vault": 60,
+    "n_null": 300
+  },
+  "constants": {
+    "decay_base_per_hour": 0.995,
+    "importance_scale": 10.0,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 1.0,
+    "topk": 4,
+    "one_day_decay_spread_at_age0": 0.1133464894986922,
+    "importance_step": 0.1
+  },
+  "instruments": {
+    "hash:32": {
+      "embedder": "hash",
+      "dim": 32,
+      "fingerprint": "pub-hash-v1:32",
+      "pairing": "consecutive",
+      "n_null_generations": 300,
+      "n_null_pairs": 299,
+      "n_vault": 60,
+      "displacement_1_minus_cos_mean": 1.0122026342438213,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_score_term_analytic_isotropic": 0.25152070419796224,
+      "floor_score_term_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_score_term_sd": 0.15003248212679451,
+      "floor_coverage_topk_rms": 0.06473813425578485,
+      "topk": 4,
+      "floor_in_signal_units": {
+        "per_one_day_decay": 2.2114300645503207,
+        "per_one_importance_point": 2.506578345886451,
+        "coverage_per_one_day_decay": 0.5711525301057675
+      },
+      "threshold_for_false_trigger_rate": {
+        "0.1": 0.1052457065231508,
+        "0.05": 0.12280385982858102
+      },
+      "coverage_slack_at_delta_010": {
+        "0.1": 0.02988571519956429,
+        "0.05": 0.022231608441079853
+      },
+      "coverage_slack_reference": "Angelopoulos & Bates (2021) Table 1 (delta=0.1, alpha=0.1): eps 0.1 -> n=22, 0.05 -> 102, 0.01 -> 2491",
+      "content_control": {
+        "n_pairs": 166,
+        "floor_measured_rms": 0.25433166595930157,
+        "floor_analytic_isotropic": 0.24925173109855459,
+        "anisotropy_factor": 1.020380740540327,
+        "aniso_resampling": 0.9965693893388673,
+        "resampling_exceeds_content": false,
+        "verdict": "resampling does NOT exceed content: nothing specific to the resampling displacement to attribute (sec. 7.2 rule)"
+      }
+    },
+    "hash:384": {
+      "embedder": "hash",
+      "dim": 384,
+      "fingerprint": "pub-hash-v1:384",
+      "pairing": "consecutive",
+      "n_null_generations": 300,
+      "n_null_pairs": 299,
+      "n_vault": 60,
+      "displacement_1_minus_cos_mean": 1.0016737282619024,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_score_term_analytic_isotropic": 0.07222915386484008,
+      "floor_score_term_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_score_term_sd": 0.04361904259187503,
+      "floor_coverage_topk_rms": 0.020286166618477184,
+      "topk": 4,
+      "floor_in_signal_units": {
+        "per_one_day_decay": 0.6378005932794568,
+        "per_one_importance_point": 0.722924582484096,
+        "coverage_per_one_day_decay": 0.1789748117316968
+      },
+      "threshold_for_false_trigger_rate": {
+        "0.1": 0.03463834783162664,
+        "0.05": 0.04101931528015186
+      },
+      "coverage_slack_at_delta_010": {
+        "0.1": 0.02988571519956429,
+        "0.05": 0.022231608441079853
+      },
+      "coverage_slack_reference": "Angelopoulos & Bates (2021) Table 1 (delta=0.1, alpha=0.1): eps 0.1 -> n=22, 0.05 -> 102, 0.01 -> 2491",
+      "content_control": {
+        "n_pairs": 166,
+        "floor_measured_rms": 0.07281073772956437,
+        "floor_analytic_isotropic": 0.07212693065510595,
+        "anisotropy_factor": 1.0094806068724624,
+        "aniso_resampling": 1.0008764381164976,
+        "resampling_exceeds_content": false,
+        "verdict": "resampling does NOT exceed content: nothing specific to the resampling displacement to attribute (sec. 7.2 rule)"
+      }
+    },
+    "onnx:384": {
+      "embedder": "onnx",
+      "dim": 384,
+      "fingerprint": "onnx:10f7a088420252b2:384",
+      "pairing": "consecutive",
+      "n_null_generations": 300,
+      "n_null_pairs": 299,
+      "n_vault": 60,
+      "displacement_1_minus_cos_mean": 0.24695417300825517,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_score_term_analytic_isotropic": 0.03586390457109575,
+      "floor_score_term_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_score_term_sd": 0.0403139374916538,
+      "floor_coverage_topk_rms": 0.05273147778156976,
+      "topk": 4,
+      "floor_in_signal_units": {
+        "per_one_day_decay": 0.5758913077674915,
+        "per_one_importance_point": 0.6527525806825609,
+        "coverage_per_one_day_decay": 0.46522374018630885
+      },
+      "threshold_for_false_trigger_rate": {
+        "0.1": 0.08769971519791278,
+        "0.05": 0.10758477912668057
+      },
+      "coverage_slack_at_delta_010": {
+        "0.1": 0.02988571519956429,
+        "0.05": 0.022231608441079853
+      },
+      "coverage_slack_reference": "Angelopoulos & Bates (2021) Table 1 (delta=0.1, alpha=0.1): eps 0.1 -> n=22, 0.05 -> 102, 0.01 -> 2491",
+      "content_control": {
+        "n_pairs": 166,
+        "floor_measured_rms": 0.1597082893204688,
+        "floor_analytic_isotropic": 0.06006181531191015,
+        "anisotropy_factor": 2.6590653061529914,
+        "aniso_resampling": 1.8200823041689724,
+        "resampling_exceeds_content": false,
+        "verdict": "resampling does NOT exceed content: nothing specific to the resampling displacement to attribute (sec. 7.2 rule)"
+      }
+    }
+  }
+}

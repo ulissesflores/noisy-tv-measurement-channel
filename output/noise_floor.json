@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "family": "harness",
+  "corpus": {
+    "file": "data/frozen/corpus_e4_vault.jsonl",
+    "generator": {
+      "engine": "openrouter/deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "model_snapshot": "0731",
+      "provider_pinned": "DeepSeek",
+      "endpoint_class": "openrouter-pinned-deepseek",
+      "max_tokens": 96,
+      "reasoning": false,
+      "temperature": 0.8,
+      "n_vault": 60,
+      "topics": [
+        "a rainy afternoon spent repairing a bicycle chain",
+        "learning to bake sourdough bread for the first time",
+        "watching a lunar eclipse from a rooftop",
+        "getting lost in a foreign city without a phone",
+        "planting a vegetable garden in spring",
+        "a long train ride through the mountains",
+        "teaching a child to play chess",
+        "swimming in a cold lake at dawn",
+        "rebuilding an old radio found in the attic",
+        "a power outage during a winter storm",
+        "visiting a lighthouse on a foggy coast",
+        "recording birdsong in the forest at sunrise"
+      ]
+    },
+    "n_records": 60
+  },
+  "instruments": [
+    {
+      "embedder": "hash",
+      "dim": 32,
+      "fingerprint": "pub-hash-v1:32",
+      "n_pairs": 1650,
+      "cos_media": -0.009036944052605595,
+      "sigma_cos_ruido": 0.17952148761692918,
+      "percentis": {
+        "p5": -0.30814752761198755,
+        "p25": -0.12865874120066145,
+        "p50": -0.006593498128251286,
+        "p75": 0.11479109007297966,
+        "p95": 0.29444916390424697
+      },
+      "analytic_floor_1_over_sqrt_d": 0.17677669529663687
+    },
+    {
+      "embedder": "hash",
+      "dim": 384,
+      "fingerprint": "pub-hash-v1:384",
+      "n_pairs": 1650,
+      "cos_media": -0.001877365224848929,
+      "sigma_cos_ruido": 0.05069013328352418,
+      "percentis": {
+        "p5": -0.08588360528958076,
+        "p25": -0.03554795074829971,
+        "p50": -0.004492331284795982,
+        "p75": 0.031488938259796595,
+        "p95": 0.08476003530633794
+      },
+      "analytic_floor_1_over_sqrt_d": 0.051031036307982884
+    },
+    {
+      "embedder": "onnx",
+      "dim": 384,
+      "fingerprint": "onnx:10f7a088420252b2:384",
+      "n_pairs": 1650,
+      "cos_media": 0.4106083455575978,
+      "sigma_cos_ruido": 0.1192878900490498,
+      "percentis": {
+        "p5": 0.2108172184692214,
+        "p25": 0.3335784072615907,
+        "p50": 0.4121243940753842,
+        "p75": 0.48661584600694635,
+        "p95": 0.6147040364398727
+      }
+    }
+  ],
+  "signals": {
+    "one_day_decay_spread_at_age0": 0.1133464894986922,
+    "importance_step": 0.1,
+    "score_channel_note": "alpha=1: cosine noise passes into the score 1:1"
+  }
+}

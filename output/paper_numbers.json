@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "sources": {
+    "noise_floor": "output/noise_floor.json",
+    "e1_null": "output/e1_null.json",
+    "e4_ablation": "output/e4_ablation.json"
+  },
+  "noise_floor_sigma_by_instrument": {
+    "hash:32": 0.17952148761692918,
+    "hash:384": 0.05069013328352418,
+    "onnx:384": 0.1192878900490498
+  },
+  "noise_floor_sigma_by_fingerprint": {
+    "pub-hash-v1:32": 0.17952148761692918,
+    "pub-hash-v1:384": 0.05069013328352418,
+    "onnx:10f7a088420252b2:384": 0.1192878900490498
+  },
+  "signals": {
+    "one_day_decay_spread_at_age0": 0.1133464894986922,
+    "importance_step": 0.1,
+    "score_channel_note": "alpha=1: cosine noise passes into the score 1:1"
+  },
+  "e1_displacement_floor": {
+    "hash:32": {
+      "median": 1.016877740785104,
+      "sigma": 0.18039018741769264,
+      "n_cycles": 300
+    },
+    "hash:384": {
+      "median": 1.003931509497184,
+      "sigma": 0.04940271159486553,
+      "n_cycles": 300
+    },
+    "onnx:384": {
+      "median": 0.2277383987748971,
+      "sigma": 0.09792991231955449,
+      "n_cycles": 300
+    }
+  },
+  "e4_trigger": {
+    "conditions": {
+      "hash:32": {
+        "gap_intensity_media": 0.889121622230323,
+        "gap_intensity_sigma": 0.055871090300545045,
+        "separacao_covered_vs_heldout": -0.0032996842063269805,
+        "n_amostras": 40,
+        "k": 4
+      },
+      "hash:384": {
+        "gap_intensity_media": 0.34763201082516015,
+        "gap_intensity_sigma": 0.03988209711536075,
+        "separacao_covered_vs_heldout": 0.005231443142180159,
+        "n_amostras": 40,
+        "k": 4
+      },
+      "onnx:384": {
+        "gap_intensity_media": 0.9318935895473899,
+        "gap_intensity_sigma": 0.0820098877669637,
+        "separacao_covered_vs_heldout": 0.13876823757658197,
+        "n_amostras": 40,
+        "k": 4
+      }
+    },
+    "rankings": {
+      "hash:32__vs__onnx:384": {
+        "ranking_spearman_rho": -0.07598499061913697,
+        "ranking_p_perm": 0.638936106389361,
+        "n_perm": 10000,
+        "perm_seed": 20260802
+      },
+      "hash:384__vs__onnx:384": {
+        "ranking_spearman_rho": -0.18217636022514072,
+        "ranking_p_perm": 0.2615738426157384,
+        "n_perm": 10000,
+        "perm_seed": 20260802
+      },
+      "hash:32__vs__hash:384": {
+        "ranking_spearman_rho": 0.13527204502814258,
+        "ranking_p_perm": 0.40445955404459555,
+        "n_perm": 10000,
+        "perm_seed": 20260802
+      }
+    }
+  }
+}

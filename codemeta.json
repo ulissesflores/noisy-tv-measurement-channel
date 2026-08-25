@@ -1,0 +1,35 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "The Noisy TV in the Measurement Channel — replication package",
+  "description": "Replication package for the paper 'The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents'. Clean-room harness over corpora frozen once by the engine pinned in the pre-registration's amended engine line, sanitized numeric derivatives of the measured instance (schema-contracted, origin hashes pinned), pre-registration, and a staged Merkle-tree + Haber-Stornetta hash-chain provenance seal.",
+  "codeRepository": "https://github.com/ulissesflores/noisy-tv-measurement-channel",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "programmingLanguage": "Python",
+  "author": [
+    {
+      "@type": "Person",
+      "familyName": "Flores",
+      "givenName": "Carlos Ulisses",
+      "@id": "https://orcid.org/0000-0002-6034-7765",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
+      }
+    }
+  ],
+  "keywords": [
+    "noisy TV",
+    "intrinsic motivation",
+    "curiosity",
+    "LLM agents",
+    "measurement channel",
+    "instrument noise",
+    "embedding noise floor",
+    "reproducibility",
+    "hash chain provenance",
+    "pre-registration"
+  ],
+  "version": "0.1.0",
+  "developmentStatus": "active"
+}

@@ -1,0 +1,962 @@
+{
+  "schema_version": "1.0",
+  "family": "harness",
+  "corpus": {
+    "vault": {
+      "file": "data/frozen/corpus_e4_vault.jsonl",
+      "generator": {
+        "engine": "openrouter/deepseek/deepseek-v4-flash-0731",
+        "model": "deepseek/deepseek-v4-flash-0731",
+        "model_snapshot": "0731",
+        "provider_pinned": "DeepSeek",
+        "endpoint_class": "openrouter-pinned-deepseek",
+        "max_tokens": 96,
+        "reasoning": false,
+        "temperature": 0.8,
+        "n_vault": 60,
+        "topics": [
+          "a rainy afternoon spent repairing a bicycle chain",
+          "learning to bake sourdough bread for the first time",
+          "watching a lunar eclipse from a rooftop",
+          "getting lost in a foreign city without a phone",
+          "planting a vegetable garden in spring",
+          "a long train ride through the mountains",
+          "teaching a child to play chess",
+          "swimming in a cold lake at dawn",
+          "rebuilding an old radio found in the attic",
+          "a power outage during a winter storm",
+          "visiting a lighthouse on a foggy coast",
+          "recording birdsong in the forest at sunrise"
+        ]
+      },
+      "n_records": 60
+    },
+    "probes": {
+      "file": "data/frozen/corpus_e4_probes.jsonl",
+      "generator": {
+        "engine": "openrouter/deepseek/deepseek-v4-flash-0731",
+        "model": "deepseek/deepseek-v4-flash-0731",
+        "model_snapshot": "0731",
+        "provider_pinned": "DeepSeek",
+        "endpoint_class": "openrouter-pinned-deepseek",
+        "max_tokens": 96,
+        "reasoning": false,
+        "temperature": 0.8,
+        "n_probes": 40,
+        "heldout_topics": [
+          "negotiating a contract in a language you barely speak",
+          "spelunking through an unmapped cave system",
+          "restoring a coral reef as a volunteer diver",
+          "flying a glider solo for the first time",
+          "herding sheep during a sudden hailstorm",
+          "debugging a satellite link from a ground station"
+        ]
+      },
+      "n_records": 40
+    }
+  },
+  "conditions": [
+    {
+      "embedder": "hash",
+      "dim": 32,
+      "fingerprint": "pub-hash-v1:32",
+      "k": 4,
+      "n_amostras": 40,
+      "gap_intensity_media": 0.889121622230323,
+      "gap_intensity_sigma": 0.055871090300545045,
+      "gap_media_covered": 0.6614371273939965,
+      "gap_media_heldout": 0.6581374431876695,
+      "separacao_covered_vs_heldout": -0.0032996842063269805,
+      "per_probe": [
+        {
+          "probe_id": "p000",
+          "covered_topic": true,
+          "coverage": 0.3383110194273625,
+          "gap": 0.6616889805726375,
+          "gap_intensity": 0.895426694245525
+        },
+        {
+          "probe_id": "p001",
+          "covered_topic": true,
+          "coverage": 0.2747264670754273,
+          "gap": 0.7252735329245728,
+          "gap_intensity": 0.7970073414547257
+        },
+        {
+          "probe_id": "p002",
+          "covered_topic": true,
+          "coverage": 0.3843219322577951,
+          "gap": 0.6156780677422049,
+          "gap_intensity": 0.9464743385737194
+        },
+        {
+          "probe_id": "p003",
+          "covered_topic": true,
+          "coverage": 0.2953705488161913,
+          "gap": 0.7046294511838087,
+          "gap_intensity": 0.832507150832853
+        },
+        {
+          "probe_id": "p004",
+          "covered_topic": true,
+          "coverage": 0.40884116463706843,
+          "gap": 0.5911588353629316,
+          "gap_intensity": 0.9667602669410957
+        },
+        {
+          "probe_id": "p005",
+          "covered_topic": true,
+          "coverage": 0.3979207555618387,
+          "gap": 0.6020792444381613,
+          "gap_intensity": 0.9583193114197365
+        },
+        {
+          "probe_id": "p006",
+          "covered_topic": true,
+          "coverage": 0.30588322377272625,
+          "gap": 0.6941167762272737,
+          "gap_intensity": 0.8492747087485221
+        },
+        {
+          "probe_id": "p007",
+          "covered_topic": true,
+          "coverage": 0.3101008229228062,
+          "gap": 0.6898991770771938,
+          "gap_intensity": 0.8557532101816183
+        },
+        {
+          "probe_id": "p008",
+          "covered_topic": true,
+          "coverage": 0.2958813423882961,
+          "gap": 0.7041186576117039,
+          "gap_intensity": 0.833342294459184
+        },
+        {
+          "probe_id": "p009",
+          "covered_topic": true,
+          "coverage": 0.3630549810479514,
+          "gap": 0.6369450189520486,
+          "gap_intensity": 0.9249842471368922
+        },
+        {
+          "probe_id": "p010",
+          "covered_topic": true,
+          "coverage": 0.3206555889388619,
+          "gap": 0.6793444110611381,
+          "gap_intensity": 0.8713423288845341
+        },
+        {
+          "probe_id": "p011",
+          "covered_topic": true,
+          "coverage": 0.28207989846706505,
+          "gap": 0.717920101532935,
+          "gap_intensity": 0.8100433173915013
+        },
+        {
+          "probe_id": "p012",
+          "covered_topic": true,
+          "coverage": 0.3243721608083971,
+          "gap": 0.6756278391916029,
+          "gap_intensity": 0.876619448403554
+        },
+        {
+          "probe_id": "p013",
+          "covered_topic": true,
+          "coverage": 0.2867461564560263,
+          "gap": 0.7132538435439737,
+          "gap_intensity": 0.8180911928548895
+        },
+        {
+          "probe_id": "p014",
+          "covered_topic": true,
+          "coverage": 0.36083138423169214,
+          "gap": 0.6391686157683079,
+          "gap_intensity": 0.9225283855405324
+        },
+        {
+          "probe_id": "p015",
+          "covered_topic": true,
+          "coverage": 0.27879487684845417,
+          "gap": 0.7212051231515458,
+          "gap_intensity": 0.8042731739660378
+        },
+        {
+          "probe_id": "p016",
+          "covered_topic": true,
+          "coverage": 0.38752750182714896,
+          "gap": 0.6124724981728511,
+          "gap_intensity": 0.949399748619032
+        },
+        {
+          "probe_id": "p017",
+          "covered_topic": true,
+          "coverage": 0.465309055104574,
+          "gap": 0.534690944895426,
+          "gap_intensity": 0.99518615336905
+        },
+        {
+          "probe_id": "p018",
+          "covered_topic": true,
+          "coverage": 0.34012917774350354,
+          "gap": 0.6598708222564964,
+          "gap_intensity": 0.897765280764127
+        },
+        {
+          "probe_id": "p019",
+          "covered_topic": true,
+          "coverage": 0.35039939378688306,
+          "gap": 0.649600606213117,
+          "gap_intensity": 0.9104786344826716
+        },
+        {
+          "probe_id": "p020",
+          "covered_topic": false,
+          "coverage": 0.363420033103956,
+          "gap": 0.636579966896044,
+          "gap_intensity": 0.925383650570702
+        },
+        {
+          "probe_id": "p021",
+          "covered_topic": false,
+          "coverage": 0.3717205801158349,
+          "gap": 0.628279419884165,
+          "gap_intensity": 0.9341775617367284
+        },
+        {
+          "probe_id": "p022",
+          "covered_topic": false,
+          "coverage": 0.3108275014053715,
+          "gap": 0.6891724985946285,
+          "gap_intensity": 0.8568550631018611
+        },
+        {
+          "probe_id": "p023",
+          "covered_topic": false,
+          "coverage": 0.29539323106917514,
+          "gap": 0.7046067689308249,
+          "gap_intensity": 0.8325442804307521
+        },
+        {
+          "probe_id": "p024",
+          "covered_topic": false,
+          "coverage": 0.30405098729001145,
+          "gap": 0.6959490127099885,
+          "gap_intensity": 0.846415937671923
+        },
+        {
+          "probe_id": "p025",
+          "covered_topic": false,
+          "coverage": 0.34872374242734205,
+          "gap": 0.651276257572658,
+          "gap_intensity": 0.9084619755792434
+        },
+        {
+          "probe_id": "p026",
+          "covered_topic": false,
+          "coverage": 0.28619685589047383,
+          "gap": 0.7138031441095262,
+          "gap_intensity": 0.8171528622755247
+        },
+        {
+          "probe_id": "p027",
+          "covered_topic": false,
+          "coverage": 0.2948710830031751,
+          "gap": 0.7051289169968249,
+          "gap_intensity": 0.8316885096468389
+        },
+        {
+          "probe_id": "p028",
+          "covered_topic": false,
+          "coverage": 0.41732028751313066,
+          "gap": 0.5826797124868693,
+          "gap_intensity": 0.9726562605723544
+        },
+        {
+          "probe_id": "p029",
+          "covered_topic": false,
+          "coverage": 0.34364023116143266,
+          "gap": 0.6563597688385674,
+          "gap_intensity": 0.902206490754999
+        },
+        {
+          "probe_id": "p030",
+          "covered_topic": false,
+          "coverage": 0.3838104643919039,
+          "gap": 0.6161895356080961,
+          "gap_intensity": 0.9459999672606999
+        },
+        {
+          "probe_id": "p031",
+          "covered_topic": false,
+          "coverage": 0.31800888572081654,
+          "gap": 0.6819911142791835,
+          "gap_intensity": 0.8675169372936847
+        },
+        {
+          "probe_id": "p032",
+          "covered_topic": false,
+          "coverage": 0.3609446416425569,
+          "gap": 0.6390553583574431,
+          "gap_intensity": 0.9226544292483323
+        },
+        {
+          "probe_id": "p033",
+          "covered_topic": false,
+          "coverage": 0.31323555032645545,
+          "gap": 0.6867644496735446,
+          "gap_intensity": 0.8604761613525522
+        },
+        {
+          "probe_id": "p034",
+          "covered_topic": false,
+          "coverage": 0.42741858907948505,
+          "gap": 0.572581410920515,
+          "gap_intensity": 0.9789277551551494
+        },
+        {
+          "probe_id": "p035",
+          "covered_topic": false,
+          "coverage": 0.30339978947795115,
+          "gap": 0.6966002105220488,
+          "gap_intensity": 0.8453934288907444
+        },
+        {
+          "probe_id": "p036",
+          "covered_topic": false,
+          "coverage": 0.3997288986468062,
+          "gap": 0.6002711013531938,
+          "gap_intensity": 0.9597828249336701
+        },
+        {
+          "probe_id": "p037",
+          "covered_topic": false,
+          "coverage": 0.3010538422493105,
+          "gap": 0.6989461577506895,
+          "gap_intensity": 0.8416817052649511
+        },
+        {
+          "probe_id": "p038",
+          "covered_topic": false,
+          "coverage": 0.38672172298018714,
+          "gap": 0.6132782770198129,
+          "gap_intensity": 0.9486721278216902
+        },
+        {
+          "probe_id": "p039",
+          "covered_topic": false,
+          "coverage": 0.3067642187512325,
+          "gap": 0.6932357812487675,
+          "gap_intensity": 0.8506397313807139
+        }
+      ]
+    },
+    {
+      "embedder": "hash",
+      "dim": 384,
+      "fingerprint": "pub-hash-v1:384",
+      "k": 4,
+      "n_amostras": 40,
+      "gap_intensity_media": 0.34763201082516015,
+      "gap_intensity_sigma": 0.03988209711536075,
+      "gap_media_covered": 0.9010454085613141,
+      "gap_media_heldout": 0.9062768517034943,
+      "separacao_covered_vs_heldout": 0.005231443142180159,
+      "per_probe": [
+        {
+          "probe_id": "p000",
+          "covered_topic": true,
+          "coverage": 0.08989971142294732,
+          "gap": 0.9101002885770527,
+          "gap_intensity": 0.32727101323607233
+        },
+        {
+          "probe_id": "p001",
+          "covered_topic": true,
+          "coverage": 0.0994483023728398,
+          "gap": 0.9005516976271601,
+          "gap_intensity": 0.3582333501120003
+        },
+        {
+          "probe_id": "p002",
+          "covered_topic": true,
+          "coverage": 0.0849720025344791,
+          "gap": 0.9150279974655209,
+          "gap_intensity": 0.3110070452790384
+        },
+        {
+          "probe_id": "p003",
+          "covered_topic": true,
+          "coverage": 0.09709608182420951,
+          "gap": 0.9029039181757905,
+          "gap_intensity": 0.3506737308743836
+        },
+        {
+          "probe_id": "p004",
+          "covered_topic": true,
+          "coverage": 0.10125348665521625,
+          "gap": 0.8987465133447837,
+          "gap_intensity": 0.36400487238151286
+        },
+        {
+          "probe_id": "p005",
+          "covered_topic": true,
+          "coverage": 0.1150709983314975,
+          "gap": 0.8849290016685025,
+          "gap_intensity": 0.4073186546979599
+        },
+        {
+          "probe_id": "p006",
+          "covered_topic": true,
+          "coverage": 0.11862165225933685,
+          "gap": 0.8813783477406631,
+          "gap_intensity": 0.41820222349840724
+        },
+        {
+          "probe_id": "p007",
+          "covered_topic": true,
+          "coverage": 0.12262243364548352,
+          "gap": 0.8773775663545165,
+          "gap_intensity": 0.43034468964937006
+        },
+        {
+          "probe_id": "p008",
+          "covered_topic": true,
+          "coverage": 0.08543523890668145,
+          "gap": 0.9145647610933185,
+          "gap_intensity": 0.31254423543855897
+        },
+        {
+          "probe_id": "p009",
+          "covered_topic": true,
+          "coverage": 0.10192707031858422,
+          "gap": 0.8980729296814158,
+          "gap_intensity": 0.3661517706194183
+        },
+        {
+          "probe_id": "p010",
+          "covered_topic": true,
+          "coverage": 0.11294225606713525,
+          "gap": 0.8870577439328647,
+          "gap_intensity": 0.4007452114464036
+        },
+        {
+          "probe_id": "p011",
+          "covered_topic": true,
+          "coverage": 0.07722238458149015,
+          "gap": 0.9227776154185099,
+          "gap_intensity": 0.2850363516041542
+        },
+        {
+          "probe_id": "p012",
+          "covered_topic": true,
+          "coverage": 0.10636218530308028,
+          "gap": 0.8936378146969197,
+          "gap_intensity": 0.380197083362534
+        },
+        {
+          "probe_id": "p013",
+          "covered_topic": true,
+          "coverage": 0.07289132022361286,
+          "gap": 0.9271086797763871,
+          "gap_intensity": 0.27031270263868645
+        },
+        {
+          "probe_id": "p014",
+          "covered_topic": true,
+          "coverage": 0.10189458380406649,
+          "gap": 0.8981054161959335,
+          "gap_intensity": 0.36604831038185015
+        },
+        {
+          "probe_id": "p015",
+          "covered_topic": true,
+          "coverage": 0.08314702028285825,
+          "gap": 0.9168529797171417,
+          "gap_intensity": 0.3049343732037608
+        },
+        {
+          "probe_id": "p016",
+          "covered_topic": true,
+          "coverage": 0.09590128400429673,
+          "gap": 0.9040987159957032,
+          "gap_intensity": 0.3468169109224959
+        },
+        {
+          "probe_id": "p017",
+          "covered_topic": true,
+          "coverage": 0.09202343670315069,
+          "gap": 0.9079765632968493,
+          "gap_intensity": 0.3342204952019677
+        },
+        {
+          "probe_id": "p018",
+          "covered_topic": true,
+          "coverage": 0.10869565657676725,
+          "gap": 0.8913043434232327,
+          "gap_intensity": 0.387523643272451
+        },
+        {
+          "probe_id": "p019",
+          "covered_topic": true,
+          "coverage": 0.11166472295598412,
+          "gap": 0.8883352770440158,
+          "gap_intensity": 0.3967828504125899
+        },
+        {
+          "probe_id": "p020",
+          "covered_topic": false,
+          "coverage": 0.07584378214712145,
+          "gap": 0.9241562178528786,
+          "gap_intensity": 0.28036601142696554
+        },
+        {
+          "probe_id": "p021",
+          "covered_topic": false,
+          "coverage": 0.09218688412964324,
+          "gap": 0.9078131158703567,
+          "gap_intensity": 0.334753850096444
+        },
+        {
+          "probe_id": "p022",
+          "covered_topic": false,
+          "coverage": 0.10610657118945344,
+          "gap": 0.8938934288105466,
+          "gap_intensity": 0.37939186695948357
+        },
+        {
+          "probe_id": "p023",
+          "covered_topic": false,
+          "coverage": 0.0918821510829931,
+          "gap": 0.9081178489170069,
+          "gap_intensity": 0.33375928558142065
+        },
+        {
+          "probe_id": "p024",
+          "covered_topic": false,
+          "coverage": 0.08707916433868193,
+          "gap": 0.9129208356613181,
+          "gap_intensity": 0.31798553390703493
+        },
+        {
+          "probe_id": "p025",
+          "covered_topic": false,
+          "coverage": 0.08771900858110677,
+          "gap": 0.9122809914188932,
+          "gap_intensity": 0.3200975364586181
+        },
+        {
+          "probe_id": "p026",
+          "covered_topic": false,
+          "coverage": 0.09337478350222797,
+          "gap": 0.9066252164977721,
+          "gap_intensity": 0.33862373323256
+        },
+        {
+          "probe_id": "p027",
+          "covered_topic": false,
+          "coverage": 0.08789550178127943,
+          "gap": 0.9121044982187205,
+          "gap_intensity": 0.3206795301915863
+        },
+        {
+          "probe_id": "p028",
+          "covered_topic": false,
+          "coverage": 0.08212215752868289,
+          "gap": 0.9178778424713171,
+          "gap_intensity": 0.3015124350860684
+        },
+        {
+          "probe_id": "p029",
+          "covered_topic": false,
+          "coverage": 0.09410082608968494,
+          "gap": 0.905899173910315,
+          "gap_intensity": 0.3409834424756953
+        },
+        {
+          "probe_id": "p030",
+          "covered_topic": false,
+          "coverage": 0.11469052894838501,
+          "gap": 0.885309471051615,
+          "gap_intensity": 0.4061464460716988
+        },
+        {
+          "probe_id": "p031",
+          "covered_topic": false,
+          "coverage": 0.09640494561002977,
+          "gap": 0.9035950543899702,
+          "gap_intensity": 0.3484441282878279
+        },
+        {
+          "probe_id": "p032",
+          "covered_topic": false,
+          "coverage": 0.09810000328281063,
+          "gap": 0.9018999967171893,
+          "gap_intensity": 0.3539055705548928
+        },
+        {
+          "probe_id": "p033",
+          "covered_topic": false,
+          "coverage": 0.09077379761266441,
+          "gap": 0.9092262023873356,
+          "gap_intensity": 0.33013566111855763
+        },
+        {
+          "probe_id": "p034",
+          "covered_topic": false,
+          "coverage": 0.0884916434907333,
+          "gap": 0.9115083565092668,
+          "gap_intensity": 0.32264349009216886
+        },
+        {
+          "probe_id": "p035",
+          "covered_topic": false,
+          "coverage": 0.0865833384649943,
+          "gap": 0.9134166615350057,
+          "gap_intensity": 0.31634665586100225
+        },
+        {
+          "probe_id": "p036",
+          "covered_topic": false,
+          "coverage": 0.10902153087693729,
+          "gap": 0.8909784691230627,
+          "gap_intensity": 0.38854334672874535
+        },
+        {
+          "probe_id": "p037",
+          "covered_topic": false,
+          "coverage": 0.09869051304653009,
+          "gap": 0.9013094869534699,
+          "gap_intensity": 0.35580278272457105
+        },
+        {
+          "probe_id": "p038",
+          "covered_topic": false,
+          "coverage": 0.08092677418087085,
+          "gap": 0.9190732258191292,
+          "gap_intensity": 0.29751052560619656
+        },
+        {
+          "probe_id": "p039",
+          "covered_topic": false,
+          "coverage": 0.11246906004528295,
+          "gap": 0.8875309399547171,
+          "gap_intensity": 0.3992790823112538
+        }
+      ]
+    },
+    {
+      "embedder": "onnx",
+      "dim": 384,
+      "fingerprint": "onnx:10f7a088420252b2:384",
+      "k": 4,
+      "n_amostras": 40,
+      "gap_intensity_media": 0.9318935895473899,
+      "gap_intensity_sigma": 0.0820098877669637,
+      "gap_media_covered": 0.37426615491624415,
+      "gap_media_heldout": 0.5130343924928261,
+      "separacao_covered_vs_heldout": 0.13876823757658197,
+      "per_probe": [
+        {
+          "probe_id": "p000",
+          "covered_topic": true,
+          "coverage": 0.6172086035081743,
+          "gap": 0.3827913964918257,
+          "gap_intensity": 0.9450485730546544
+        },
+        {
+          "probe_id": "p001",
+          "covered_topic": true,
+          "coverage": 0.7174498527323544,
+          "gap": 0.2825501472676456,
+          "gap_intensity": 0.8108622461867095
+        },
+        {
+          "probe_id": "p002",
+          "covered_topic": true,
+          "coverage": 0.7404011245773308,
+          "gap": 0.25959887542266924,
+          "gap_intensity": 0.7688291972078188
+        },
+        {
+          "probe_id": "p003",
+          "covered_topic": true,
+          "coverage": 0.6177573334566705,
+          "gap": 0.3822426665433295,
+          "gap_intensity": 0.944532841668698
+        },
+        {
+          "probe_id": "p004",
+          "covered_topic": true,
+          "coverage": 0.6720245502983134,
+          "gap": 0.32797544970168657,
+          "gap_intensity": 0.8816302163786521
+        },
+        {
+          "probe_id": "p005",
+          "covered_topic": true,
+          "coverage": 0.6432092884915727,
+          "gap": 0.35679071150842734,
+          "gap_intensity": 0.9179643987589501
+        },
+        {
+          "probe_id": "p006",
+          "covered_topic": true,
+          "coverage": 0.4653278483902338,
+          "gap": 0.5346721516097662,
+          "gap_intensity": 0.9951913676109976
+        },
+        {
+          "probe_id": "p007",
+          "covered_topic": true,
+          "coverage": 0.680042695921055,
+          "gap": 0.31995730407894496,
+          "gap_intensity": 0.870338510581914
+        },
+        {
+          "probe_id": "p008",
+          "covered_topic": true,
+          "coverage": 0.6033771848359208,
+          "gap": 0.39662281516407916,
+          "gap_intensity": 0.9572526306215994
+        },
+        {
+          "probe_id": "p009",
+          "covered_topic": true,
+          "coverage": 0.599929514423895,
+          "gap": 0.40007048557610503,
+          "gap_intensity": 0.9600563685880182
+        },
+        {
+          "probe_id": "p010",
+          "covered_topic": true,
+          "coverage": 0.6115331959274728,
+          "gap": 0.3884668040725272,
+          "gap_intensity": 0.9502413848248159
+        },
+        {
+          "probe_id": "p011",
+          "covered_topic": true,
+          "coverage": 0.661916612154057,
+          "gap": 0.33808338784594305,
+          "gap_intensity": 0.8951320428342108
+        },
+        {
+          "probe_id": "p012",
+          "covered_topic": true,
+          "coverage": 0.43566682979868343,
+          "gap": 0.5643331702013166,
+          "gap_intensity": 0.9834449728473937
+        },
+        {
+          "probe_id": "p013",
+          "covered_topic": true,
+          "coverage": 0.5541297261990614,
+          "gap": 0.4458702738009386,
+          "gap_intensity": 0.9882798909664585
+        },
+        {
+          "probe_id": "p014",
+          "covered_topic": true,
+          "coverage": 0.7691169145832195,
+          "gap": 0.2308830854167805,
+          "gap_intensity": 0.7103043451408325
+        },
+        {
+          "probe_id": "p015",
+          "covered_topic": true,
+          "coverage": 0.6038640319337458,
+          "gap": 0.3961359680662542,
+          "gap_intensity": 0.9568490514818633
+        },
+        {
+          "probe_id": "p016",
+          "covered_topic": true,
+          "coverage": 0.6826752381878666,
+          "gap": 0.3173247618121334,
+          "gap_intensity": 0.8665190294120249
+        },
+        {
+          "probe_id": "p017",
+          "covered_topic": true,
+          "coverage": 0.59154741306423,
+          "gap": 0.40845258693577,
+          "gap_intensity": 0.966476284644989
+        },
+        {
+          "probe_id": "p018",
+          "covered_topic": true,
+          "coverage": 0.48943681040847353,
+          "gap": 0.5105631895915265,
+          "gap_intensity": 0.9995536761026139
+        },
+        {
+          "probe_id": "p019",
+          "covered_topic": true,
+          "coverage": 0.7580621327827864,
+          "gap": 0.24193786721721355,
+          "gap_intensity": 0.733615742494398
+        },
+        {
+          "probe_id": "p020",
+          "covered_topic": false,
+          "coverage": 0.36698671046050046,
+          "gap": 0.6330132895394995,
+          "gap_intensity": 0.9292298592235251
+        },
+        {
+          "probe_id": "p021",
+          "covered_topic": false,
+          "coverage": 0.5786717822086704,
+          "gap": 0.42132821779132956,
+          "gap_intensity": 0.9752430027364462
+        },
+        {
+          "probe_id": "p022",
+          "covered_topic": false,
+          "coverage": 0.59955692474714,
+          "gap": 0.40044307525286005,
+          "gap_intensity": 0.9603536749395692
+        },
+        {
+          "probe_id": "p023",
+          "covered_topic": false,
+          "coverage": 0.3696834769330151,
+          "gap": 0.6303165230669849,
+          "gap_intensity": 0.9320704152629279
+        },
+        {
+          "probe_id": "p024",
+          "covered_topic": false,
+          "coverage": 0.40466534993765396,
+          "gap": 0.595334650062346,
+          "gap_intensity": 0.9636452179899602
+        },
+        {
+          "probe_id": "p025",
+          "covered_topic": false,
+          "coverage": 0.584241839074849,
+          "gap": 0.41575816092515105,
+          "gap_intensity": 0.9716132501971491
+        },
+        {
+          "probe_id": "p026",
+          "covered_topic": false,
+          "coverage": 0.5524553327724746,
+          "gap": 0.4475446672275254,
+          "gap_intensity": 0.9889937522549158
+        },
+        {
+          "probe_id": "p027",
+          "covered_topic": false,
+          "coverage": 0.5992684229441935,
+          "gap": 0.40073157705580653,
+          "gap_intensity": 0.9605831208246909
+        },
+        {
+          "probe_id": "p028",
+          "covered_topic": false,
+          "coverage": 0.5524773774072296,
+          "gap": 0.4475226225927704,
+          "gap_intensity": 0.9889844994418368
+        },
+        {
+          "probe_id": "p029",
+          "covered_topic": false,
+          "coverage": 0.4626696601517747,
+          "gap": 0.5373303398482253,
+          "gap_intensity": 0.994425782907264
+        },
+        {
+          "probe_id": "p030",
+          "covered_topic": false,
+          "coverage": 0.21992914822969079,
+          "gap": 0.7800708517703092,
+          "gap_intensity": 0.6862412719546139
+        },
+        {
+          "probe_id": "p031",
+          "covered_topic": false,
+          "coverage": 0.4815832616052006,
+          "gap": 0.5184167383947994,
+          "gap_intensity": 0.9986432949875901
+        },
+        {
+          "probe_id": "p032",
+          "covered_topic": false,
+          "coverage": 0.5761722372005048,
+          "gap": 0.4238277627994952,
+          "gap_intensity": 0.9767911611194802
+        },
+        {
+          "probe_id": "p033",
+          "covered_topic": false,
+          "coverage": 0.5719862211488127,
+          "gap": 0.4280137788511873,
+          "gap_intensity": 0.979271935858857
+        },
+        {
+          "probe_id": "p034",
+          "covered_topic": false,
+          "coverage": 0.4844526497700571,
+          "gap": 0.5155473502299429,
+          "gap_intensity": 0.99903311960331
+        },
+        {
+          "probe_id": "p035",
+          "covered_topic": false,
+          "coverage": 0.48026010696798754,
+          "gap": 0.5197398930320125,
+          "gap_intensity": 0.9984413464923388
+        },
+        {
+          "probe_id": "p036",
+          "covered_topic": false,
+          "coverage": 0.36974274780060423,
+          "gap": 0.6302572521993958,
+          "gap_intensity": 0.932132192997852
+        },
+        {
+          "probe_id": "p037",
+          "covered_topic": false,
+          "coverage": 0.394879981440988,
+          "gap": 0.605120018559012,
+          "gap_intensity": 0.9557991267926119
+        },
+        {
+          "probe_id": "p038",
+          "covered_topic": false,
+          "coverage": 0.5598499540596614,
+          "gap": 0.4401500459403386,
+          "gap_intensity": 0.9856719319962257
+        },
+        {
+          "probe_id": "p039",
+          "covered_topic": false,
+          "coverage": 0.5297789652824705,
+          "gap": 0.4702210347175295,
+          "gap_intensity": 0.9964528529068216
+        }
+      ]
+    }
+  ],
+  "rankings": {
+    "hash:32__vs__onnx:384": {
+      "ranking_spearman_rho": -0.07598499061913697,
+      "ranking_p_perm": 0.638936106389361,
+      "n_perm": 10000,
+      "perm_seed": 20260802
+    },
+    "hash:384__vs__onnx:384": {
+      "ranking_spearman_rho": -0.18217636022514072,
+      "ranking_p_perm": 0.2615738426157384,
+      "n_perm": 10000,
+      "perm_seed": 20260802
+    },
+    "hash:32__vs__hash:384": {
+      "ranking_spearman_rho": 0.13527204502814258,
+      "ranking_p_perm": 0.40445955404459555,
+      "n_perm": 10000,
+      "perm_seed": 20260802
+    }
+  }
+}

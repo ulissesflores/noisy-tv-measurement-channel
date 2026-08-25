@@ -1,0 +1,36 @@
+{
+  "title": "The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents — paper + replication package",
+  "description": "The noisy-TV pathology of curiosity-driven agents is analyzed in the MEASUREMENT channel: before any reward exists, the instrumentation of intrinsic motivation (embedder, displacement/coverage metric, sampling temperature) carries an irreducible noise floor, and the motivational trigger can be a function of measurement noise rather than epistemic gap. Ships a local-engine harness (open-weights, no external API), sanitized numeric derivatives of the measured instance under a fail-closed schema contract with origin hashes pinned in the run manifest, a two-family pre-registration, and a staged Merkle-tree + Haber-Stornetta hash-chain provenance seal (scripts/verify_chain.py, RFC 6962 domain separation). Paper in English, licensed CC BY 4.0; code under Apache-2.0. The private originals of the measured instance never leave the operator's machine; the published derivatives are numeric only.",
+  "creators": [
+    {
+      "name": "Flores, Carlos Ulisses",
+      "affiliation": "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil",
+      "orcid": "0000-0002-6034-7765"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "closed",
+  "license": "Apache-2.0",
+  "keywords": [
+    "noisy TV",
+    "intrinsic motivation",
+    "curiosity",
+    "LLM agents",
+    "measurement channel",
+    "instrument noise",
+    "embedding noise floor",
+    "reproducibility",
+    "hash chain provenance",
+    "pre-registration"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/ulissesflores/noisy-tv-measurement-channel",
+      "resource_type": "software"
+    }
+  ],
+  "version": "v0.1.0",
+  "notes": "DUAL LICENSE: code Apache-2.0; paper text and figures CC BY 4.0; frozen third-party-generated evidence under its own notice (LICENSES/FROZEN-EVIDENCE.md), never under the CC BY blanket. NO DOI WITHOUT EXPLICIT OPERATOR AUTHORIZATION: access_right is deliberately 'closed' so a tag cannot auto-publish a deposit. Flipping it to 'open' is the release act itself and requires fresh sign-off in the turn."
+}

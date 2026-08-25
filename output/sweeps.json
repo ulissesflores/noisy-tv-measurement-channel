@@ -1,0 +1,1534 @@
+{
+  "schema_version": "1.0",
+  "family": "sweeps",
+  "constants": {
+    "decay_base_per_hour": 0.995,
+    "importance_scale": 10.0,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 1.0,
+    "one_day_decay_spread_at_age0": 0.1133464894986922,
+    "importance_step": 0.1
+  },
+  "grids": {
+    "dims": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      384,
+      768
+    ],
+    "topks": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "vault_sizes": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "taus": [
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      1.0,
+      1.2
+    ],
+    "n_thresholds": 60
+  },
+  "dim": [
+    {
+      "instrument": "hash:16",
+      "dim": 16,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4265990728490157,
+      "floor_analytic_isotropic": 0.3566497682122539,
+      "floor_measured_rms": 0.3597184223322123,
+      "anisotropy_factor": 1.0086041107928945,
+      "floor_coverage_rms": 0.07960111312475288,
+      "floor_coverage_median": 0.05583482161960701
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.06473813425578485,
+      "floor_coverage_median": 0.04502026251589081
+    },
+    {
+      "instrument": "hash:64",
+      "dim": 64,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4188093711072387,
+      "floor_analytic_isotropic": 0.17735117138840484,
+      "floor_measured_rms": 0.17792730488670686,
+      "anisotropy_factor": 1.0032485463377079,
+      "floor_coverage_rms": 0.047383467254085786,
+      "floor_coverage_median": 0.030731096230605437
+    },
+    {
+      "instrument": "hash:128",
+      "dim": 128,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.418326218509054,
+      "floor_analytic_isotropic": 0.12536351088030312,
+      "floor_measured_rms": 0.1255796971954081,
+      "anisotropy_factor": 1.0017244755957049,
+      "floor_coverage_rms": 0.03495652571341917,
+      "floor_coverage_median": 0.02343395124951661
+    },
+    {
+      "instrument": "hash:256",
+      "dim": 256,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4156663472846995,
+      "floor_analytic_isotropic": 0.08847914670529372,
+      "floor_measured_rms": 0.08835422924279765,
+      "anisotropy_factor": 0.998588170578632,
+      "floor_coverage_rms": 0.025235410813027485,
+      "floor_coverage_median": 0.01851459452744171
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.020286166618477184,
+      "floor_coverage_median": 0.013345861490159788
+    },
+    {
+      "instrument": "hash:768",
+      "dim": 768,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.413588464282903,
+      "floor_analytic_isotropic": 0.05100848002356774,
+      "floor_measured_rms": 0.05093715148703591,
+      "anisotropy_factor": 0.9986016337577817,
+      "floor_coverage_rms": 0.013235590208538078,
+      "floor_coverage_median": 0.009856898837325254
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.05273147778156976,
+      "floor_coverage_median": 0.03151358521082953
+    }
+  ],
+  "temperature": [
+    {
+      "instrument": "hash:32",
+      "temperature": 0.0,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.0.jsonl",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.9077071031620241,
+      "floor_analytic_isotropic": 0.16046146199426606,
+      "floor_measured_rms": 0.160690929404513,
+      "anisotropy_factor": 1.0014300468623123,
+      "floor_coverage_rms": 0.06093482620925915,
+      "floor_coverage_median": 0.0
+    },
+    {
+      "instrument": "hash:384",
+      "temperature": 0.0,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.0.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.911774312795203,
+      "floor_analytic_isotropic": 0.046528788060938145,
+      "floor_measured_rms": 0.04469281901712418,
+      "anisotropy_factor": 0.9605412236095765,
+      "floor_coverage_rms": 0.005437714758394031,
+      "floor_coverage_median": 0.0
+    },
+    {
+      "instrument": "onnx:384",
+      "temperature": 0.0,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.0.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.38163820737463805,
+      "floor_analytic_isotropic": 0.019475393217048654,
+      "floor_measured_rms": 0.04431307359569385,
+      "anisotropy_factor": 2.275336528604846,
+      "floor_coverage_rms": 0.01979270191796464,
+      "floor_coverage_median": 0.0
+    },
+    {
+      "instrument": "hash:32",
+      "temperature": 0.3,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.3.jsonl",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4087253492921847,
+      "floor_analytic_isotropic": 0.2490298118284729,
+      "floor_measured_rms": 0.25409128078450116,
+      "anisotropy_factor": 1.0203247511567592,
+      "floor_coverage_rms": 0.0683540411159624,
+      "floor_coverage_median": 0.04507839231604638
+    },
+    {
+      "instrument": "hash:384",
+      "temperature": 0.3,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.3.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4091707998519605,
+      "floor_analytic_isotropic": 0.07191144625139467,
+      "floor_measured_rms": 0.07070458099346773,
+      "anisotropy_factor": 0.9832173413157639,
+      "floor_coverage_rms": 0.014813307108930529,
+      "floor_coverage_median": 0.009589082184416287
+    },
+    {
+      "instrument": "onnx:384",
+      "temperature": 0.3,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.3.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.558032702437964,
+      "floor_analytic_isotropic": 0.02847698709915355,
+      "floor_measured_rms": 0.05132807360337801,
+      "anisotropy_factor": 1.8024404556795155,
+      "floor_coverage_rms": 0.030614107560061422,
+      "floor_coverage_median": 0.019545552535435218
+    },
+    {
+      "instrument": "hash:32",
+      "temperature": 0.6,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.6.jsonl",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4006544510692498,
+      "floor_analytic_isotropic": 0.24760306511254696,
+      "floor_measured_rms": 0.24858498650693753,
+      "anisotropy_factor": 1.0039657077506057,
+      "floor_coverage_rms": 0.06288705131777467,
+      "floor_coverage_median": 0.044522550488346746
+    },
+    {
+      "instrument": "hash:384",
+      "temperature": 0.6,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.6.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4152814085018985,
+      "floor_analytic_isotropic": 0.07222327694327353,
+      "floor_measured_rms": 0.07181695342665809,
+      "anisotropy_factor": 0.9943740642378415,
+      "floor_coverage_rms": 0.02101460847134292,
+      "floor_coverage_median": 0.013033263575559215
+    },
+    {
+      "instrument": "onnx:384",
+      "temperature": 0.6,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau0.6.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.6553289337120624,
+      "floor_analytic_isotropic": 0.03344211460993196,
+      "floor_measured_rms": 0.0659013532422331,
+      "anisotropy_factor": 1.9706096343160395,
+      "floor_coverage_rms": 0.05042113265828677,
+      "floor_coverage_median": 0.030285905103360045
+    },
+    {
+      "instrument": "hash:32",
+      "temperature": 0.8,
+      "corpus": "data/frozen/corpus_e1.jsonl",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.06473813425578485,
+      "floor_coverage_median": 0.04502026251589081
+    },
+    {
+      "instrument": "hash:384",
+      "temperature": 0.8,
+      "corpus": "data/frozen/corpus_e1.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.020286166618477184,
+      "floor_coverage_median": 0.013345861490159788
+    },
+    {
+      "instrument": "onnx:384",
+      "temperature": 0.8,
+      "corpus": "data/frozen/corpus_e1.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.05273147778156976,
+      "floor_coverage_median": 0.03151358521082953
+    },
+    {
+      "instrument": "hash:32",
+      "temperature": 1.0,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau1.0.jsonl",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.400702258703783,
+      "floor_analytic_isotropic": 0.24761151638818968,
+      "floor_measured_rms": 0.24746459738560642,
+      "anisotropy_factor": 0.9994066552124622,
+      "floor_coverage_rms": 0.06474148954713581,
+      "floor_coverage_median": 0.04408917196872436
+    },
+    {
+      "instrument": "hash:384",
+      "temperature": 1.0,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau1.0.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4131000718952447,
+      "floor_analytic_isotropic": 0.07211196107569945,
+      "floor_measured_rms": 0.07217870871422824,
+      "anisotropy_factor": 1.0009256111958835,
+      "floor_coverage_rms": 0.018612559184215997,
+      "floor_coverage_median": 0.011826744788127133
+    },
+    {
+      "instrument": "onnx:384",
+      "temperature": 1.0,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau1.0.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.7760478051152133,
+      "floor_analytic_isotropic": 0.039602523719564874,
+      "floor_measured_rms": 0.0775363600052683,
+      "anisotropy_factor": 1.957864113770177,
+      "floor_coverage_rms": 0.06637748982242256,
+      "floor_coverage_median": 0.03997541236355648
+    },
+    {
+      "instrument": "hash:32",
+      "temperature": 1.2,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau1.2.jsonl",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4122728938801676,
+      "floor_analytic_isotropic": 0.24965693503715397,
+      "floor_measured_rms": 0.24811914390267262,
+      "anisotropy_factor": 0.9938403828667828,
+      "floor_coverage_rms": 0.057903869836524756,
+      "floor_coverage_median": 0.041672940746138976
+    },
+    {
+      "instrument": "hash:384",
+      "temperature": 1.2,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau1.2.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.411874894347267,
+      "floor_analytic_isotropic": 0.07204943899576488,
+      "floor_measured_rms": 0.07219387877610133,
+      "anisotropy_factor": 1.002004731505889,
+      "floor_coverage_rms": 0.020355091276500887,
+      "floor_coverage_median": 0.014031215023744478
+    },
+    {
+      "instrument": "onnx:384",
+      "temperature": 1.2,
+      "corpus": "data/frozen/sweeps/corpus_e1_tau1.2.jsonl",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.7990823479420691,
+      "floor_analytic_isotropic": 0.04077800031089994,
+      "floor_measured_rms": 0.077618076839252,
+      "anisotropy_factor": 1.9034301890106349,
+      "floor_coverage_rms": 0.06744800430246206,
+      "floor_coverage_median": 0.04375663003097366
+    }
+  ],
+  "topk": [
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 1,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.10380417003389204,
+      "floor_coverage_median": 0.06764517722674124
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 2,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.08405322803638071,
+      "floor_coverage_median": 0.06100421012102775
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.06473813425578485,
+      "floor_coverage_median": 0.04502026251589081
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 8,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.05022531037132399,
+      "floor_coverage_median": 0.03432605061510624
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 16,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.037831468588729794,
+      "floor_coverage_median": 0.027101204474256152
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 1,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.031268218720063384,
+      "floor_coverage_median": 0.02105611350767661
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 2,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.025421956265557568,
+      "floor_coverage_median": 0.01629918333876941
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.020286166618477184,
+      "floor_coverage_median": 0.013345861490159788
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 8,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.016347700251044477,
+      "floor_coverage_median": 0.010604676453462414
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 16,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.012209397457837985,
+      "floor_coverage_median": 0.007582426970189078
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 1,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.056162921326356155,
+      "floor_coverage_median": 0.034747433595391924
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 2,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.054460296303156304,
+      "floor_coverage_median": 0.03296867771254175
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.05273147778156976,
+      "floor_coverage_median": 0.03151358521082953
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 8,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.05101651064942848,
+      "floor_coverage_median": 0.03296804825908459
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 16,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.049846889589789965,
+      "floor_coverage_median": 0.03339048615995968
+    }
+  ],
+  "vault": [
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 15,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.25088982977534646,
+      "anisotropy_factor": 0.9974917594771076,
+      "floor_coverage_rms": 0.09062236201281773,
+      "floor_coverage_median": 0.05605622817726688
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 30,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.251643116881781,
+      "anisotropy_factor": 1.000486690287422,
+      "floor_coverage_rms": 0.06897071871631733,
+      "floor_coverage_median": 0.046702148691855155
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.2506578345886451,
+      "anisotropy_factor": 0.9965693893388673,
+      "floor_coverage_rms": 0.06473813425578485,
+      "floor_coverage_median": 0.04502026251589081
+    },
+    {
+      "instrument": "hash:32",
+      "dim": 32,
+      "n_pairs": 299,
+      "n_vault": 120,
+      "topk": 4,
+      "displacement_norm_rms": 1.4228159643775589,
+      "floor_analytic_isotropic": 0.25152070419796224,
+      "floor_measured_rms": 0.25073989917191347,
+      "anisotropy_factor": 0.9968956630089815,
+      "floor_coverage_rms": 0.05592668004832889,
+      "floor_coverage_median": 0.03841382203000471
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 15,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.07268525862519036,
+      "anisotropy_factor": 1.0063146906193,
+      "floor_coverage_rms": 0.025226486294178858,
+      "floor_coverage_median": 0.017626624024797893
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 30,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.07221701310046737,
+      "anisotropy_factor": 0.9998319132410795,
+      "floor_coverage_rms": 0.022803133222517844,
+      "floor_coverage_median": 0.01487957357882539
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.0722924582484096,
+      "anisotropy_factor": 1.0008764381164976,
+      "floor_coverage_rms": 0.020286166618477184,
+      "floor_coverage_median": 0.013345861490159788
+    },
+    {
+      "instrument": "hash:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 120,
+      "topk": 4,
+      "displacement_norm_rms": 1.4153965721746695,
+      "floor_analytic_isotropic": 0.07222915386484008,
+      "floor_measured_rms": 0.07240919980344734,
+      "anisotropy_factor": 1.002492704524051,
+      "floor_coverage_rms": 0.018591923705056947,
+      "floor_coverage_median": 0.011281952719374738
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 15,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.062609870679738,
+      "anisotropy_factor": 1.7457628060442132,
+      "floor_coverage_rms": 0.049989160084645844,
+      "floor_coverage_median": 0.03353675218582153
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 30,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.06393751514984598,
+      "anisotropy_factor": 1.7827817666394292,
+      "floor_coverage_rms": 0.0522581316158174,
+      "floor_coverage_median": 0.033435876674329734
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 60,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0652752580682561,
+      "anisotropy_factor": 1.8200823041689724,
+      "floor_coverage_rms": 0.05273147778156976,
+      "floor_coverage_median": 0.03151358521082953
+    },
+    {
+      "instrument": "onnx:384",
+      "dim": 384,
+      "n_pairs": 299,
+      "n_vault": 120,
+      "topk": 4,
+      "displacement_norm_rms": 0.7027861310644301,
+      "floor_analytic_isotropic": 0.03586390457109575,
+      "floor_measured_rms": 0.0654787896399602,
+      "anisotropy_factor": 1.825757413283225,
+      "floor_coverage_rms": 0.05203321373632166,
+      "floor_coverage_median": 0.03405735947544597
+    }
+  ],
+  "threshold": [
+    {
+      "instrument": "hash:32",
+      "floor_coverage_rms": 0.06473813425578485,
+      "curve": [
+        {
+          "threshold": 0.005,
+          "false_trigger_rate": 0.939799331103679
+        },
+        {
+          "threshold": 0.01,
+          "false_trigger_rate": 0.8862876254180602
+        },
+        {
+          "threshold": 0.015,
+          "false_trigger_rate": 0.8260869565217391
+        },
+        {
+          "threshold": 0.02,
+          "false_trigger_rate": 0.7658862876254181
+        },
+        {
+          "threshold": 0.025,
+          "false_trigger_rate": 0.7157190635451505
+        },
+        {
+          "threshold": 0.03,
+          "false_trigger_rate": 0.6588628762541806
+        },
+        {
+          "threshold": 0.035,
+          "false_trigger_rate": 0.6120401337792643
+        },
+        {
+          "threshold": 0.04,
+          "false_trigger_rate": 0.5585284280936454
+        },
+        {
+          "threshold": 0.045,
+          "false_trigger_rate": 0.5016722408026756
+        },
+        {
+          "threshold": 0.05,
+          "false_trigger_rate": 0.45484949832775917
+        },
+        {
+          "threshold": 0.055,
+          "false_trigger_rate": 0.3979933110367893
+        },
+        {
+          "threshold": 0.06,
+          "false_trigger_rate": 0.36454849498327757
+        },
+        {
+          "threshold": 0.065,
+          "false_trigger_rate": 0.3377926421404682
+        },
+        {
+          "threshold": 0.07,
+          "false_trigger_rate": 0.3010033444816054
+        },
+        {
+          "threshold": 0.075,
+          "false_trigger_rate": 0.2809364548494983
+        },
+        {
+          "threshold": 0.08,
+          "false_trigger_rate": 0.23745819397993312
+        },
+        {
+          "threshold": 0.085,
+          "false_trigger_rate": 0.19732441471571907
+        },
+        {
+          "threshold": 0.09,
+          "false_trigger_rate": 0.1705685618729097
+        },
+        {
+          "threshold": 0.095,
+          "false_trigger_rate": 0.14046822742474915
+        },
+        {
+          "threshold": 0.1,
+          "false_trigger_rate": 0.11705685618729098
+        },
+        {
+          "threshold": 0.105,
+          "false_trigger_rate": 0.10033444816053512
+        },
+        {
+          "threshold": 0.11,
+          "false_trigger_rate": 0.07357859531772576
+        },
+        {
+          "threshold": 0.115,
+          "false_trigger_rate": 0.06354515050167224
+        },
+        {
+          "threshold": 0.12,
+          "false_trigger_rate": 0.05351170568561873
+        },
+        {
+          "threshold": 0.125,
+          "false_trigger_rate": 0.046822742474916385
+        },
+        {
+          "threshold": 0.13,
+          "false_trigger_rate": 0.04013377926421405
+        },
+        {
+          "threshold": 0.135,
+          "false_trigger_rate": 0.023411371237458192
+        },
+        {
+          "threshold": 0.14,
+          "false_trigger_rate": 0.023411371237458192
+        },
+        {
+          "threshold": 0.145,
+          "false_trigger_rate": 0.020066889632107024
+        },
+        {
+          "threshold": 0.15,
+          "false_trigger_rate": 0.020066889632107024
+        },
+        {
+          "threshold": 0.155,
+          "false_trigger_rate": 0.013377926421404682
+        },
+        {
+          "threshold": 0.16,
+          "false_trigger_rate": 0.010033444816053512
+        },
+        {
+          "threshold": 0.165,
+          "false_trigger_rate": 0.006688963210702341
+        },
+        {
+          "threshold": 0.17,
+          "false_trigger_rate": 0.006688963210702341
+        },
+        {
+          "threshold": 0.175,
+          "false_trigger_rate": 0.006688963210702341
+        },
+        {
+          "threshold": 0.18,
+          "false_trigger_rate": 0.006688963210702341
+        },
+        {
+          "threshold": 0.185,
+          "false_trigger_rate": 0.0033444816053511705
+        },
+        {
+          "threshold": 0.19,
+          "false_trigger_rate": 0.0033444816053511705
+        },
+        {
+          "threshold": 0.195,
+          "false_trigger_rate": 0.0033444816053511705
+        },
+        {
+          "threshold": 0.2,
+          "false_trigger_rate": 0.0033444816053511705
+        },
+        {
+          "threshold": 0.205,
+          "false_trigger_rate": 0.0033444816053511705
+        },
+        {
+          "threshold": 0.21,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.215,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.22,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.225,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.23,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.235,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.24,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.245,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.255,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.26,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.265,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.27,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.275,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.28,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.285,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.29,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.295,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.3,
+          "false_trigger_rate": 0.0
+        }
+      ],
+      "threshold_for_rate": {
+        "0.1": 0.1052457065231508,
+        "0.05": 0.12280385982858102,
+        "0.01": 0.1646538674145756
+      }
+    },
+    {
+      "instrument": "hash:384",
+      "floor_coverage_rms": 0.020286166618477184,
+      "curve": [
+        {
+          "threshold": 0.005,
+          "false_trigger_rate": 0.822742474916388
+        },
+        {
+          "threshold": 0.01,
+          "false_trigger_rate": 0.6053511705685619
+        },
+        {
+          "threshold": 0.015,
+          "false_trigger_rate": 0.45819397993311034
+        },
+        {
+          "threshold": 0.02,
+          "false_trigger_rate": 0.3277591973244147
+        },
+        {
+          "threshold": 0.025,
+          "false_trigger_rate": 0.22073578595317725
+        },
+        {
+          "threshold": 0.03,
+          "false_trigger_rate": 0.14046822742474915
+        },
+        {
+          "threshold": 0.035,
+          "false_trigger_rate": 0.08695652173913043
+        },
+        {
+          "threshold": 0.04,
+          "false_trigger_rate": 0.05351170568561873
+        },
+        {
+          "threshold": 0.045,
+          "false_trigger_rate": 0.030100334448160536
+        },
+        {
+          "threshold": 0.05,
+          "false_trigger_rate": 0.010033444816053512
+        },
+        {
+          "threshold": 0.055,
+          "false_trigger_rate": 0.006688963210702341
+        },
+        {
+          "threshold": 0.06,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.065,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.07,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.075,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.08,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.085,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.09,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.095,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.1,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.105,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.11,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.115,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.12,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.125,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.13,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.135,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.14,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.145,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.15,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.155,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.16,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.165,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.17,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.175,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.18,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.185,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.19,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.195,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.205,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.21,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.215,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.22,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.225,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.23,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.235,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.24,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.245,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.255,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.26,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.265,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.27,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.275,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.28,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.285,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.29,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.295,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.3,
+          "false_trigger_rate": 0.0
+        }
+      ],
+      "threshold_for_rate": {
+        "0.1": 0.03463834783162664,
+        "0.05": 0.04101931528015186,
+        "0.01": 0.05205450184198153
+      }
+    },
+    {
+      "instrument": "onnx:384",
+      "floor_coverage_rms": 0.05273147778156976,
+      "curve": [
+        {
+          "threshold": 0.005,
+          "false_trigger_rate": 0.9163879598662207
+        },
+        {
+          "threshold": 0.01,
+          "false_trigger_rate": 0.842809364548495
+        },
+        {
+          "threshold": 0.015,
+          "false_trigger_rate": 0.7759197324414716
+        },
+        {
+          "threshold": 0.02,
+          "false_trigger_rate": 0.6655518394648829
+        },
+        {
+          "threshold": 0.025,
+          "false_trigger_rate": 0.6020066889632107
+        },
+        {
+          "threshold": 0.03,
+          "false_trigger_rate": 0.5183946488294314
+        },
+        {
+          "threshold": 0.035,
+          "false_trigger_rate": 0.45484949832775917
+        },
+        {
+          "threshold": 0.04,
+          "false_trigger_rate": 0.4180602006688963
+        },
+        {
+          "threshold": 0.045,
+          "false_trigger_rate": 0.3712374581939799
+        },
+        {
+          "threshold": 0.05,
+          "false_trigger_rate": 0.3277591973244147
+        },
+        {
+          "threshold": 0.055,
+          "false_trigger_rate": 0.2909698996655518
+        },
+        {
+          "threshold": 0.06,
+          "false_trigger_rate": 0.2508361204013378
+        },
+        {
+          "threshold": 0.065,
+          "false_trigger_rate": 0.21070234113712374
+        },
+        {
+          "threshold": 0.07,
+          "false_trigger_rate": 0.1705685618729097
+        },
+        {
+          "threshold": 0.075,
+          "false_trigger_rate": 0.14715719063545152
+        },
+        {
+          "threshold": 0.08,
+          "false_trigger_rate": 0.12374581939799331
+        },
+        {
+          "threshold": 0.085,
+          "false_trigger_rate": 0.10367892976588629
+        },
+        {
+          "threshold": 0.09,
+          "false_trigger_rate": 0.0903010033444816
+        },
+        {
+          "threshold": 0.095,
+          "false_trigger_rate": 0.07692307692307693
+        },
+        {
+          "threshold": 0.1,
+          "false_trigger_rate": 0.056856187290969896
+        },
+        {
+          "threshold": 0.105,
+          "false_trigger_rate": 0.05351170568561873
+        },
+        {
+          "threshold": 0.11,
+          "false_trigger_rate": 0.04013377926421405
+        },
+        {
+          "threshold": 0.115,
+          "false_trigger_rate": 0.033444816053511704
+        },
+        {
+          "threshold": 0.12,
+          "false_trigger_rate": 0.033444816053511704
+        },
+        {
+          "threshold": 0.125,
+          "false_trigger_rate": 0.030100334448160536
+        },
+        {
+          "threshold": 0.13,
+          "false_trigger_rate": 0.026755852842809364
+        },
+        {
+          "threshold": 0.135,
+          "false_trigger_rate": 0.020066889632107024
+        },
+        {
+          "threshold": 0.14,
+          "false_trigger_rate": 0.016722408026755852
+        },
+        {
+          "threshold": 0.145,
+          "false_trigger_rate": 0.016722408026755852
+        },
+        {
+          "threshold": 0.15,
+          "false_trigger_rate": 0.010033444816053512
+        },
+        {
+          "threshold": 0.155,
+          "false_trigger_rate": 0.006688963210702341
+        },
+        {
+          "threshold": 0.16,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.165,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.17,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.175,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.18,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.185,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.19,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.195,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.205,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.21,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.215,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.22,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.225,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.23,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.235,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.24,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.245,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.255,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.26,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.265,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.27,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.275,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.28,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.285,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.29,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.295,
+          "false_trigger_rate": 0.0
+        },
+        {
+          "threshold": 0.3,
+          "false_trigger_rate": 0.0
+        }
+      ],
+      "threshold_for_rate": {
+        "0.1": 0.08769971519791278,
+        "0.05": 0.10758477912668057,
+        "0.01": 0.15383706738680442
+      }
+    }
+  ]
+}

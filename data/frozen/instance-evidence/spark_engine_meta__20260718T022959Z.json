@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "class": "spark_engine_meta",
+  "source_run": "spark_c0/20260718T022959Z",
+  "origin_sha256": "6889d129d1b461a0751927d3adef243888831f2f002c25864d1641d51df81adb",
+  "sanitizer": "scripts/sanitize_instance_evidence.py",
+  "records": [
+    {
+      "engine": "deepseek-ai/deepseek-v4-flash",
+      "endpoint_class": "nvidia-nim",
+      "output_tokens": 50
+    }
+  ]
+}

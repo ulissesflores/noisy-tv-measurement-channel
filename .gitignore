@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+models/
+env-replicated.json
+output/rederived/
+output/figures-replicated/*
+!output/figures-replicated/.gitkeep
+analysis/replicated/
+.profile

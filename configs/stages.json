@@ -1,0 +1,104 @@
+{
+  "hash_alg": "sha256",
+  "_note": "Full-spine chain (house norm, metodo/regras/cadeia-de-proveniencia.md): environment (frozen env.json, genesis) -> code -> prereg -> data -> scores -> figures -> paper. data/scores/figures/paper are required:false in the SCAFFOLD (seal the empty tree until D05b/D08); flip to required:true once populated. Replication NEVER writes into sealed globs (env-replicated.json, output/figures-replicated/ \u2014 disjointness enforced by tests). data has TWO frozen families: the local-harness corpus (data/frozen/*) and the sanitized numeric derivatives of the privately measured instance (data/frozen/instance-evidence/*, schema contract: schema/dataset_schema.md section 2, origin hashes pinned in the run manifest). Tool: scripts/provenance_chain.py.",
+  "stages": [
+    {
+      "name": "environment",
+      "kind": "file",
+      "path": "env.json"
+    },
+    {
+      "name": "code",
+      "kind": "tree",
+      "globs": [
+        "code/*.py",
+        "code/*.json",
+        "scripts/*.py",
+        "tests/*.py",
+        "run_all.py"
+      ],
+      "required": true
+    },
+    {
+      "name": "prereg",
+      "kind": "tree",
+      "globs": [
+        "data/PREREGISTRATION.md"
+      ],
+      "required": true,
+      "_note": "Flipped to required:true at D04 (2026-08-03), same commit that introduced the pre-registration \u2014 sealed before any data stage populates; a reseal can no longer silently lose it."
+    },
+    {
+      "name": "data",
+      "kind": "tree",
+      "globs": [
+        "data/frozen/*.csv",
+        "data/frozen/*.jsonl",
+        "data/frozen/*.json",
+        "data/frozen/*.txt",
+        "data/frozen/instance-evidence/*.json",
+        "data/frozen/sweeps/*.jsonl"
+      ],
+      "required": true,
+      "_note": "Flipped to required:true at the D05b reconciliation (2026-08-03): the artifacts exist; a reseal can no longer silently lose them."
+    },
+    {
+      "name": "amendment",
+      "kind": "tree",
+      "globs": [
+        "data/AMENDMENT-*.md"
+      ],
+      "required": true,
+      "_note": "Added 2026-08-03. Post-hoc amendments seal in their OWN stage, deliberately NOT in the prereg globs, and deliberately AFTER data: the pre-registration's whole credibility is that its bytes predate the corpora, so nothing decided after unblinding may share its stage OR its position in the fold. Order here is a claim about time (prereg before data, amendment after), which makes the boundary machine-checkable instead of editorial."
+    },
+    {
+      "name": "scores",
+      "kind": "tree",
+      "globs": [
+        "output/*.json",
+        "output/tables/*.csv"
+      ],
+      "required": true,
+      "_note": "Flipped to required:true at the D05b reconciliation (2026-08-03): the artifacts exist; a reseal can no longer silently lose them."
+    },
+    {
+      "name": "figures",
+      "kind": "tree",
+      "globs": [
+        "output/figures/*.png"
+      ],
+      "required": true,
+      "_note": "Flipped to required:true at D05c (2026-08-03): the three sealed figures exist; a reseal can no longer silently lose them."
+    },
+    {
+      "name": "postdata_analysis",
+      "kind": "tree",
+      "globs": [
+        "analysis/*.py",
+        "analysis/*.json",
+        "analysis/spec/*.md",
+        "analysis/README.md"
+      ],
+      "required": true,
+      "_note": "Added at the B14 re-seal (2026-08-13). The post-data analysis spec (branch logic the paper cites as 'pre-specified in the post-data analysis spec', sections 7.1-7.2), the diagnostics it governed and their sealed results. Folded AFTER scores and figures: everything here was decided and run after the sealed data and first scores existed, which is what 'post-data' declares. Replication writes to analysis/replicated/ (disjoint, enforced by tests), never here."
+    },
+    {
+      "name": "audit",
+      "kind": "tree",
+      "globs": [
+        "docs/audit-receipts.md"
+      ],
+      "required": true,
+      "_note": "Added at the B14 re-seal (2026-08-13). Permalinks + pinned commit hashes of the Table 8 audit (paper section 8 promises they 'ship in the replication repository'). External evidence retrieved 2026-08-03, sealed so the receipts cannot drift from the table they support."
+    },
+    {
+      "name": "paper",
+      "kind": "tree",
+      "globs": [
+        "docs/paper/*.pdf",
+        "docs/paper/*.docx"
+      ],
+      "required": true
+    }
+  ]
+}

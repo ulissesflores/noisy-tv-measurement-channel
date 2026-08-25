@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "class": "eval_embedders",
+  "source_run": "embedder_eval/20260730T002942Z-25278",
+  "origin_sha256": "66dfd6a1b8a6938109b0f8cdce4fc8a80e3efaf7e073b65ec11ef94f3af48edc",
+  "sanitizer": "scripts/sanitize_instance_evidence.py",
+  "records": [
+    {
+      "event": "embedders",
+      "onnx": "eaa9f2eeb89dacef87800a1acb61205b274d3ffad512c130cfb5dc5a5a5154c6",
+      "onnx_dim": 384,
+      "hash": "test-hash-v1:384"
+    }
+  ]
+}

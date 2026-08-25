@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "class": "noise_floor_declared",
+  "source_run": "declared/20260803T022958Z",
+  "origin_sha256": "13c7bc6f9b4caf62cca19cbe4f79e5da5ee09d2d5f38c7b48b9a1a06872b6e1b",
+  "sanitizer": "scripts/sanitize_instance_evidence.py",
+  "records": [
+    {
+      "embedder": "hash",
+      "dim": 32,
+      "sigma_cos_ruido": 0.177,
+      "sinal_espalhamento_decay_dia": 0.108,
+      "sinal_ponto_importancia": 0.1,
+      "fonte": "recall.py:29-32 (Sec2.5b, medido)"
+    },
+    {
+      "embedder": "onnx",
+      "dim": 384,
+      "sigma_cos_ruido": 0.05,
+      "sinal_espalhamento_decay_dia": null,
+      "sinal_ponto_importancia": null,
+      "fonte": "recall.py:29-32 (Sec2.5b, medido)"
+    }
+  ]
+}

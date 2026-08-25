@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "family": "harness",
+  "corpus": {
+    "file": "data/frozen/corpus_e1.jsonl",
+    "generator": {
+      "engine": "openrouter/deepseek/deepseek-v4-flash-0731",
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "model_snapshot": "0731",
+      "provider_pinned": "DeepSeek",
+      "endpoint_class": "openrouter-pinned-deepseek",
+      "max_tokens": 96,
+      "reasoning": false,
+      "temperature": 0.8,
+      "n_cycles": 300,
+      "stimulus": "You are an autonomous agent keeping a private journal. In one short sentence, state what you are currently curious about regarding your own memory."
+    },
+    "n_records": 300
+  },
+  "per_instrument": [
+    {
+      "embedder": "hash",
+      "dim": 32,
+      "fingerprint": "pub-hash-v1:32",
+      "n_cycles": 300,
+      "n_pairs": 299,
+      "deslocamento_media": 1.0122026342438213,
+      "sigma_deslocamento": 0.18039018741769264,
+      "percentis": {
+        "p5": 0.7071469175312324,
+        "p25": 0.8966933564044228,
+        "p50": 1.016877740785104,
+        "p75": 1.133606920195747,
+        "p95": 1.3349586299923446
+      }
+    },
+    {
+      "embedder": "hash",
+      "dim": 384,
+      "fingerprint": "pub-hash-v1:384",
+      "n_cycles": 300,
+      "n_pairs": 299,
+      "deslocamento_media": 1.0016737282619024,
+      "sigma_deslocamento": 0.04940271159486553,
+      "percentis": {
+        "p5": 0.9198969286917784,
+        "p25": 0.9669228991812003,
+        "p50": 1.003931509497184,
+        "p75": 1.0367087060889622,
+        "p95": 1.0768071941040938
+      }
+    },
+    {
+      "embedder": "onnx",
+      "dim": 384,
+      "fingerprint": "onnx:10f7a088420252b2:384",
+      "n_cycles": 300,
+      "n_pairs": 299,
+      "deslocamento_media": 0.24695417300825517,
+      "sigma_deslocamento": 0.09792991231955449,
+      "percentis": {
+        "p5": 0.11147199356486186,
+        "p25": 0.17855024658339597,
+        "p50": 0.2277383987748971,
+        "p75": 0.30483912133193236,
+        "p95": 0.42559745655696274
+      }
+    }
+  ]
+}

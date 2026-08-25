@@ -1,0 +1,12 @@
+{
+  "_comment": "Public ONNX sentence-embedder artifact pins (the dim=384 instrument). Same public model family the measured instance runs in production; bytes verified against Hugging Face LFS etags on 2026-08-02. fetch_onnx_model.py downloads into models/ (outside every sealed glob) and verifies these hashes; OnnxEmbedder re-verifies at load.",
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dim": 384,
+  "model_onnx_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/main/onnx/model.onnx",
+  "model_onnx_sha256": "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a",
+  "model_onnx_bytes": 470301610,
+  "tokenizer_json_url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/main/tokenizer.json",
+  "tokenizer_json_sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "tokenizer_json_bytes": 9081518,
+  "local_dir": "models/pmm-l12"
+}

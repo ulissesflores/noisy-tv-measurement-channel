@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "class": "headtohead_model_row",
+  "source_run": "embedder_headtohead/20260728T232528Z-98541",
+  "origin_sha256": "0c559d23a7e6b81dde7ae78d1d234a2a5ae1b8bf3d57d79f1ff70e9e4bdbc13e",
+  "sanitizer": "scripts/sanitize_instance_evidence.py",
+  "records": [
+    {
+      "modelo": "all-MiniLM-L6-v2 (INGLES, o que o plano nomeou)",
+      "subdir": "minilm",
+      "separacao": 0.1021,
+      "vezes_o_decay_dia": 0.95,
+      "discriminacao": 0.875,
+      "ms_por_record": 2.95,
+      "mb": 90,
+      "inputs": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ],
+      "output": "last_hidden_state",
+      "cos_relacionado_media": 0.5122,
+      "cos_nao_relacionado_media": 0.4102
+    },
+    {
+      "modelo": "paraphrase-multilingual-MiniLM-L12-v2",
+      "subdir": "pmm-l12",
+      "separacao": 0.4657,
+      "vezes_o_decay_dia": 4.31,
+      "discriminacao": 1.0,
+      "ms_por_record": 5.85,
+      "mb": 470,
+      "inputs": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ],
+      "output": "last_hidden_state",
+      "cos_relacionado_media": 0.5355,
+      "cos_nao_relacionado_media": 0.0698
+    },
+    {
+      "modelo": "multilingual-e5-small",
+      "subdir": "e5-small",
+      "separacao": 0.0295,
+      "vezes_o_decay_dia": 0.27,
+      "discriminacao": 1.0,
+      "ms_por_record": 5.71,
+      "mb": 470,
+      "inputs": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ],
+      "output": "last_hidden_state",
+      "cos_relacionado_media": 0.9004,
+      "cos_nao_relacionado_media": 0.8709
+    }
+  ]
+}

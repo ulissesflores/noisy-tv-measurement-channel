@@ -1,0 +1,94 @@
+{
+  "signals": {
+    "one_day_decay": 0.1133464894986922,
+    "importance_step": 0.1
+  },
+  "instruments": {
+    "hash:32": {
+      "A_hub_free": {
+        "lam1": 0.07916240815467417,
+        "floor_full": 0.2506578345886451,
+        "floor_non_hub_component": 0.24064833691719134,
+        "floor_counterfactual_hubfree_vault": 0.2507791029041517,
+        "share_of_variance_from_hub": 0.0782711897620354,
+        "full_per_decay": 2.2114300645503207,
+        "non_hub_per_decay": 2.123121218676719,
+        "counterfactual_per_decay": 2.2124999549019573,
+        "full_per_importance": 2.506578345886451,
+        "counterfactual_per_importance": 2.5077910290415164
+      },
+      "B_sensitivity": {
+        "V_homog_e1_60 (extremo degenerado)": {
+          "n_vault": 60,
+          "cos_media_pares": 0.0010895177650075086,
+          "lam1": 0.08029166351326857,
+          "d_eff_M": 21.604701165567608,
+          "floor": 0.2633969912412672,
+          "aniso": 1.047217930154798,
+          "floor_per_decay": 2.3238213411479878
+        },
+        "V_selado_12topicos_60 (publicado)": {
+          "n_vault": 60,
+          "cos_media_pares": -0.009460997528253762,
+          "lam1": 0.0791624081546741,
+          "d_eff_M": 20.828379601642077,
+          "floor": 0.2506578345886451,
+          "aniso": 0.9965693893388673,
+          "floor_per_decay": 2.2114300645503207
+        },
+        "V_diverso_18topicos_60": {
+          "n_vault": 60,
+          "cos_media_pares": -0.001624465195717076,
+          "lam1": 0.0849195857789492,
+          "d_eff_M": 20.548040174855082,
+          "floor": 0.25211778827415565,
+          "aniso": 1.0023738963283255,
+          "floor_per_decay": 2.2243105136226085
+        }
+      }
+    },
+    "onnx:384": {
+      "A_hub_free": {
+        "lam1": 0.4521132053520839,
+        "floor_full": 0.06527525759997384,
+        "floor_non_hub_component": 0.04418520568853841,
+        "floor_counterfactual_hubfree_vault": 0.05969410766017138,
+        "share_of_variance_from_hub": 0.5417984296089519,
+        "full_per_decay": 0.5758913036360689,
+        "non_hub_per_decay": 0.38982420967742654,
+        "counterfactual_per_decay": 0.5266515789256988,
+        "full_per_importance": 0.6527525759997383,
+        "counterfactual_per_importance": 0.5969410766017138
+      },
+      "B_sensitivity": {
+        "V_homog_e1_60 (extremo degenerado)": {
+          "n_vault": 60,
+          "cos_media_pares": 0.7618069872791589,
+          "lam1": 0.7689024158955049,
+          "d_eff_M": 1.6805218681870986,
+          "floor": 0.1163803898857814,
+          "aniso": 3.245056306116542,
+          "floor_per_decay": 1.0267666021286368
+        },
+        "V_selado_12topicos_60 (publicado)": {
+          "n_vault": 60,
+          "cos_media_pares": 0.4322491615400667,
+          "lam1": 0.4521132053520841,
+          "d_eff_M": 4.529111798221898,
+          "floor": 0.06527525759997385,
+          "aniso": 1.8200822880561247,
+          "floor_per_decay": 0.575891303636069
+        },
+        "V_diverso_18topicos_60": {
+          "n_vault": 60,
+          "cos_media_pares": 0.37044171396241526,
+          "lam1": 0.3968288839938817,
+          "d_eff_M": 5.72060121727506,
+          "floor": 0.06635689264617994,
+          "aniso": 1.8502417215401723,
+          "floor_per_decay": 0.5854340345224859
+        }
+      }
+    }
+  }
+}

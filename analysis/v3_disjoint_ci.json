@@ -1,0 +1,487 @@
+{
+  "decay": 0.1133464894986922,
+  "importance": 0.1,
+  "theta": 0.1,
+  "topk": 4,
+  "boot_reps": 4000,
+  "seed": 20260803,
+  "n_generations": 300,
+  "n_vault": 60,
+  "floors": {
+    "hash:32": {
+      "consecutivos": {
+        "point": 0.2506578345886451,
+        "ci95": [
+          0.24713022327944562,
+          0.25420433470080706
+        ],
+        "n_pairs": 299,
+        "per_decay": [
+          2.2114300645503207,
+          2.180307695213596,
+          2.242719080450569
+        ],
+        "per_importance": [
+          2.506578345886451,
+          2.471302232794456,
+          2.5420433470080703
+        ]
+      },
+      "disjuntos": {
+        "point": 0.2510976474173403,
+        "ci95": [
+          0.2462798673904914,
+          0.2561136180118633
+        ],
+        "n_pairs": 150,
+        "per_decay": [
+          2.2153103155456573,
+          2.1728054259089604,
+          2.259563742508482
+        ],
+        "per_importance": [
+          2.510976474173403,
+          2.462798673904914,
+          2.5611361801186328
+        ]
+      },
+      "disjuntos_impar": {
+        "point": 0.25021428911848775,
+        "ci95": [
+          0.2451418732031131,
+          0.25529832025602295
+        ],
+        "n_pairs": 149,
+        "per_decay": [
+          2.2075168823060443,
+          2.1627654662030054,
+          2.25237077376771
+        ],
+        "per_importance": [
+          2.5021428911848775,
+          2.4514187320311307,
+          2.5529832025602293
+        ]
+      },
+      "publicar": {
+        "point": 0.2506578345886451,
+        "ci95_envelope": [
+          0.2451418732031131,
+          0.2561136180118633
+        ],
+        "discordancia_entre_recortes": 0.0008833582988525546,
+        "per_decay": [
+          2.2114300645503207,
+          2.1627654662030054,
+          2.259563742508482
+        ],
+        "per_importance": [
+          2.506578345886451,
+          2.4514187320311307,
+          2.5611361801186328
+        ]
+      }
+    },
+    "onnx:384": {
+      "consecutivos": {
+        "point": 0.06527525759997385,
+        "ci95": [
+          0.062191454928004083,
+          0.06833291389676133
+        ],
+        "n_pairs": 299,
+        "per_decay": [
+          0.575891303636069,
+          0.5486844383365014,
+          0.6028674924030158
+        ],
+        "per_importance": [
+          0.6527525759997385,
+          0.6219145492800408,
+          0.6833291389676133
+        ]
+      },
+      "disjuntos": {
+        "point": 0.06595501199876992,
+        "ci95": [
+          0.06190474868409084,
+          0.07014599585572598
+        ],
+        "n_pairs": 150,
+        "per_decay": [
+          0.5818884403961264,
+          0.5461549709910081,
+          0.6188634175259158
+        ],
+        "per_importance": [
+          0.6595501199876992,
+          0.6190474868409084,
+          0.7014599585572597
+        ]
+      },
+      "disjuntos_impar": {
+        "point": 0.06458371478008226,
+        "ci95": [
+          0.06025843328505645,
+          0.0691155354786053
+        ],
+        "n_pairs": 149,
+        "per_decay": [
+          0.5697901634688689,
+          0.5316303447205722,
+          0.609772175426772
+        ],
+        "per_importance": [
+          0.6458371478008226,
+          0.6025843328505645,
+          0.691155354786053
+        ]
+      },
+      "publicar": {
+        "point": 0.06527525759997385,
+        "ci95_envelope": [
+          0.06025843328505645,
+          0.07014599585572598
+        ],
+        "discordancia_entre_recortes": 0.0013712972186876587,
+        "per_decay": [
+          0.575891303636069,
+          0.5316303447205722,
+          0.6188634175259158
+        ],
+        "per_importance": [
+          0.6527525759997385,
+          0.6025843328505645,
+          0.7014599585572597
+        ]
+      }
+    },
+    "hash:384": {
+      "consecutivos": {
+        "point": 0.07229245824840959,
+        "ci95": [
+          0.07155250644383451,
+          0.07306316194246504
+        ],
+        "n_pairs": 299,
+        "per_decay": [
+          0.6378005932794567,
+          0.6312723645901719,
+          0.6446001306754899
+        ],
+        "per_importance": [
+          0.7229245824840959,
+          0.7155250644383451,
+          0.7306316194246504
+        ]
+      },
+      "disjuntos": {
+        "point": 0.07267455760453544,
+        "ci95": [
+          0.07159396641115932,
+          0.0737245351937087
+        ],
+        "n_pairs": 150,
+        "per_decay": [
+          0.6411716668593778,
+          0.6316381453700459,
+          0.6504350996645497
+        ],
+        "per_importance": [
+          0.7267455760453543,
+          0.7159396641115932,
+          0.737245351937087
+        ]
+      },
+      "disjuntos_impar": {
+        "point": 0.07190574357526135,
+        "ci95": [
+          0.07084729875634155,
+          0.07302421684860434
+        ],
+        "n_pairs": 149,
+        "per_decay": [
+          0.634388801040821,
+          0.625050666056658,
+          0.6442565373799857
+        ],
+        "per_importance": [
+          0.7190574357526134,
+          0.7084729875634155,
+          0.7302421684860434
+        ]
+      },
+      "publicar": {
+        "point": 0.07229245824840959,
+        "ci95_envelope": [
+          0.07084729875634155,
+          0.0737245351937087
+        ],
+        "discordancia_entre_recortes": 0.0007688140292740897,
+        "per_decay": [
+          0.6378005932794567,
+          0.625050666056658,
+          0.6504350996645497
+        ],
+        "per_importance": [
+          0.7229245824840959,
+          0.7084729875634155,
+          0.737245351937087
+        ]
+      }
+    }
+  },
+  "rates": {
+    "hash:32": {
+      "consecutivos": {
+        "k": 35,
+        "n": 299,
+        "rate": 0.11705685618729098,
+        "ci95": [
+          0.08290366435256463,
+          0.15902368560519886
+        ]
+      },
+      "disjuntos": {
+        "k": 23,
+        "n": 150,
+        "rate": 0.15333333333333332,
+        "ci95": [
+          0.0997519514155853,
+          0.22113973314511232
+        ]
+      },
+      "disjuntos_impar": {
+        "k": 12,
+        "n": 149,
+        "rate": 0.08053691275167785,
+        "ci95": [
+          0.04230705000251747,
+          0.13645562729729527
+        ]
+      },
+      "publicar": {
+        "point": 0.11705685618729098,
+        "ci95_envelope": [
+          0.04230705000251747,
+          0.22113973314511232
+        ],
+        "discordancia_entre_recortes": 0.07279642058165547
+      },
+      "min_geracoes_envolvidas": {
+        "n": 18,
+        "de": 300,
+        "frac": 0.06
+      }
+    },
+    "onnx:384": {
+      "consecutivos": {
+        "k": 17,
+        "n": 299,
+        "rate": 0.056856187290969896,
+        "ci95": [
+          0.03346603755969478,
+          0.08947345885966393
+        ]
+      },
+      "disjuntos": {
+        "k": 9,
+        "n": 150,
+        "rate": 0.06,
+        "ci95": [
+          0.0277999777944557,
+          0.11084152001362582
+        ]
+      },
+      "disjuntos_impar": {
+        "k": 8,
+        "n": 149,
+        "rate": 0.053691275167785234,
+        "ci95": [
+          0.023462134284779078,
+          0.10305082766986357
+        ]
+      },
+      "publicar": {
+        "point": 0.056856187290969896,
+        "ci95_envelope": [
+          0.023462134284779078,
+          0.11084152001362582
+        ],
+        "discordancia_entre_recortes": 0.006308724832214764
+      },
+      "min_geracoes_envolvidas": {
+        "n": 9,
+        "de": 300,
+        "frac": 0.03
+      }
+    },
+    "hash:384": {
+      "consecutivos": {
+        "k": 0,
+        "n": 299,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.012261595907534981
+        ]
+      },
+      "disjuntos": {
+        "k": 0,
+        "n": 150,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.02429259716610912
+        ]
+      },
+      "disjuntos_impar": {
+        "k": 0,
+        "n": 149,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.024453624905590443
+        ]
+      },
+      "publicar": {
+        "point": 0.0,
+        "ci95_envelope": [
+          0.0,
+          0.024453624905590443
+        ],
+        "discordancia_entre_recortes": 0.0
+      },
+      "min_geracoes_envolvidas": {
+        "n": 0,
+        "de": 300,
+        "frac": 0.0
+      }
+    }
+  },
+  "kats": {
+    "CP1 hash:32 piso (v2: 0,2507)": {
+      "got": 0.2506578345886451,
+      "want": 0.2507,
+      "tol": 5e-05,
+      "ok": true
+    },
+    "CP1 hash:32 IC inferior (v2: 0,2471)": {
+      "got": 0.24713022327944562,
+      "want": 0.2471,
+      "tol": 5e-05,
+      "ok": true
+    },
+    "CP1 hash:32 IC superior (v2: 0,2542)": {
+      "got": 0.25420433470080706,
+      "want": 0.2542,
+      "tol": 5e-05,
+      "ok": true
+    },
+    "CP1 onnx:384 piso (v2: 0,0653)": {
+      "got": 0.06527525759997385,
+      "want": 0.0653,
+      "tol": 5e-05,
+      "ok": true
+    },
+    "CP1 hash:384 piso (v2: 0,0723)": {
+      "got": 0.07229245824840959,
+      "want": 0.0723,
+      "tol": 5e-05,
+      "ok": true
+    },
+    "CP5 hash:32 eventos consecutivos (v2: 35/299)": {
+      "got": 35.0,
+      "want": 35.0,
+      "tol": 0.0,
+      "ok": true
+    },
+    "CP5 onnx:384 eventos consecutivos (v2: 17/299)": {
+      "got": 17.0,
+      "want": 17.0,
+      "tol": 0.0,
+      "ok": true
+    },
+    "CP5 hash:384 eventos consecutivos (v2: 0/299)": {
+      "got": 0.0,
+      "want": 0.0,
+      "tol": 0.0,
+      "ok": true
+    },
+    "CP5 hash:32 eventos disjuntos (adjudicacao 2026-08-10: 23/150)": {
+      "got": 23.0,
+      "want": 23.0,
+      "tol": 0.0,
+      "ok": true
+    },
+    "CP5 onnx:384 eventos disjuntos (adjudicacao 2026-08-10: 9/150)": {
+      "got": 9.0,
+      "want": 9.0,
+      "tol": 0.0,
+      "ok": true
+    },
+    "CP5 hash:384 eventos disjuntos (adjudicacao 2026-08-10: 0/150)": {
+      "got": 0.0,
+      "want": 0.0,
+      "tol": 0.0,
+      "ok": true
+    }
+  },
+  "kats_all_ok": true,
+  "sobrevivencia": {
+    "cp1_hash32_ic_acima_de_1x_decay": true,
+    "cp1_onnx384_ic_abaixo_de_1x_decay": true,
+    "cp5_hash32_exclui_zero": true,
+    "cp5_onnx384_exclui_zero": true,
+    "cp5_hash384_controle_zero_eventos": true,
+    "recorte_impar_tambem_exclui_zero_cp5_hash32": true,
+    "recorte_impar_tambem_exclui_zero_cp5_onnx384": true
+  },
+  "identidade_aritmetica": {
+    "ponto_dentro_do_envelope_em_toda_linha_publicada": true,
+    "nota": "identidade aritmetica exibida como registro, NUNCA como sinal de validacao (era booleano tautologico dentro de 'sobrevivencia' ate o re-run B14)"
+  },
+  "kat_cobertura_envelope_piso": {
+    "seed": 20260813,
+    "gate_minimo": 0.95,
+    "mecanismos": [
+      {
+        "mecanismo": "empirica hash:32",
+        "sims": 400,
+        "boot_reps": 2000,
+        "true_rms": 0.2506578345886451,
+        "cobertura_envelope": 1.0,
+        "cobertura_ic_unico_referencia": 0.9325,
+        "ok": true
+      },
+      {
+        "mecanismo": "empirica onnx:384",
+        "sims": 400,
+        "boot_reps": 2000,
+        "true_rms": 0.06527525759997385,
+        "cobertura_envelope": 0.9975,
+        "cobertura_ic_unico_referencia": 0.95,
+        "ok": true
+      },
+      {
+        "mecanismo": "gamma(2, 3e-3)",
+        "sims": 400,
+        "boot_reps": 2000,
+        "true_rms": 0.07745966692414834,
+        "cobertura_envelope": 0.9975,
+        "cobertura_ic_unico_referencia": 0.94,
+        "ok": true
+      },
+      {
+        "mecanismo": "lognormal(sigma=1)",
+        "sims": 400,
+        "boot_reps": 2000,
+        "true_rms": 0.2871168116551283,
+        "cobertura_envelope": 1.0,
+        "cobertura_ic_unico_referencia": 0.9225,
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  }
+}
