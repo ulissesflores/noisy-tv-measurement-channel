@@ -4,6 +4,7 @@
   "name": "The Noisy TV in the Measurement Channel — replication package",
   "description": "Replication package for the paper 'The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents'. Clean-room harness over corpora frozen once by the engine pinned in the pre-registration's amended engine line, sanitized numeric derivatives of the measured instance (schema-contracted, origin hashes pinned), pre-registration, and a staged Merkle-tree + Haber-Stornetta hash-chain provenance seal.",
   "codeRepository": "https://github.com/ulissesflores/noisy-tv-measurement-channel",
+  "identifier": "https://doi.org/10.5281/zenodo.22112679",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "programmingLanguage": "Python",
   "author": [

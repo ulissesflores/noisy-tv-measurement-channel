@@ -3,6 +3,7 @@
 **Unbudgeted instrument noise in the intrinsic-motivation instrumentation of LLM agents —
 the noisy-TV problem, one step before the reward.**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22112679.svg)](https://doi.org/10.5281/zenodo.22112679)
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](requirements.txt)
@@ -144,7 +145,8 @@ LICENSES/            Apache-2.0 (code) + CC BY 4.0 (paper, figures) + frozen-evi
 
 ## Citation
 
-Until the Zenodo deposit is minted, cite the package by title and repository:
+Cite the project's Zenodo DOI — [`10.5281/zenodo.22112679`](https://doi.org/10.5281/zenodo.22112679), the concept
+(all-versions) DOI that always resolves to the latest release:
 
 ```bibtex
 @software{flores_noisy_tv_measurement_channel,
@@ -152,6 +154,7 @@ Until the Zenodo deposit is minted, cite the package by title and repository:
   title     = {The Noisy TV in the Measurement Channel --- replication package},
   year      = {2026},
   publisher = {Codex Hash Research Laboratory},
+  doi       = {10.5281/zenodo.22112679},
   url       = {https://github.com/ulissesflores/noisy-tv-measurement-channel}
 }
 ```
