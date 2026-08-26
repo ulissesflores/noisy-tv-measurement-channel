@@ -9,7 +9,7 @@
     }
   ],
   "upload_type": "software",
-  "access_right": "closed",
+  "access_right": "open",
   "license": "Apache-2.0",
   "keywords": [
     "noisy TV",
@@ -31,6 +31,6 @@
       "resource_type": "software"
     }
   ],
-  "version": "v0.1.0",
-  "notes": "DUAL LICENSE: code Apache-2.0; paper text and figures CC BY 4.0; frozen third-party-generated evidence under its own notice (LICENSES/FROZEN-EVIDENCE.md), never under the CC BY blanket. NO DOI WITHOUT EXPLICIT OPERATOR AUTHORIZATION: access_right is deliberately 'closed' so a tag cannot auto-publish a deposit. Flipping it to 'open' is the release act itself and requires fresh sign-off in the turn."
+  "version": "v1.0.0",
+  "notes": "DUAL LICENSE: code Apache-2.0; paper text and figures CC BY 4.0; frozen third-party-generated evidence under its own notice (LICENSES/FROZEN-EVIDENCE.md), never under the CC BY blanket. access_right flipped from 'closed' to 'open' on 2026-08-26 under the operator's explicit F7 sign-off; the Zenodo deposit is triggered only by the v1.0.0-rc1 GitHub release with the GitHub-Zenodo integration enabled by the operator."
 }

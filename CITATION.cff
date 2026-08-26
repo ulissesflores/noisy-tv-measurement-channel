@@ -4,7 +4,7 @@ cff-version: 1.2.0
 message: "If you use this replication package or cite the paper, please use the metadata below."
 title: "The Noisy TV in the Measurement Channel — replication package"
 type: software
-version: "0.1.0"
+version: "1.0.0"
 repository-code: "https://github.com/ulissesflores/noisy-tv-measurement-channel"
 authors:
   - family-names: "Flores"
