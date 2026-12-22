@@ -1,5 +1,5 @@
 # Track 2 (heavy): re-derive the analysis, including the ONNX instrument.
 matplotlib>=3.8
 numpy>=1.26
-onnxruntime>=1.17
+onnxruntime>=1.32.0
 tokenizers>=0.15
