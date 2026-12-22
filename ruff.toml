@@ -1,0 +1,13 @@
+# Lint of the whole repository: syntax errors and pyflakes (unused or undefined names,
+# broken imports). The CI runs `ruff check .` in the `lint` job.
+target-version = "py311"
+
+[lint]
+select = ["E9", "F"]
+
+# These three unused imports sit in files under the hash chain (code/ and scripts/ are
+# sealed); removing them would change the sealed bytes. Each is harmless.
+[lint.per-file-ignores]
+"code/calibrate.py" = ["F401"]
+"code/generate_corpus.py" = ["F401"]
+"scripts/make_figures.py" = ["F401"]
