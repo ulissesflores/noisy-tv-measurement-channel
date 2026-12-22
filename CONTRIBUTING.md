@@ -8,6 +8,7 @@ Thank you for looking. This is a research repository whose published numbers are
 
 ```bash
 pip install -r requirements.txt   # Python 3.11 or 3.12; the heavy track needs requirements-full.txt
+python -m pytest -q   # the tests alone (needs pytest; each test file also runs as plain python)
 ```
 
 ## The gate
@@ -16,12 +17,13 @@ Every change must leave all of these green (they are what the CI runs):
 
 ```bash
 python run_all.py && \
-python scripts/verify_chain.py
+python scripts/verify_chain.py && \
+ruff check .   # ruff 0.17.8, rules in ruff.toml
 ```
 
 ## Rules
 
-1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
+1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request. New functionality (a script, a check, an analysis) comes with a test in `tests/`, added in the same pull request; the CI runs the suite on every pull request.
 2. **Never edit a frozen file.** Frozen: `env.json`, `code/`, `scripts/`, `tests/`, `run_all.py`, `data/`, `output/`, `analysis/`, `docs/audit-receipts.md`, `docs/paper/`, `runs/`. A correction goes in a dated erratum or a new version, never in place.
 3. **Check the seal before and after your change** with `python scripts/verify_chain.py` (the exit code is the number of hash mismatches; it must stay 0). Files under the seal: 68, recorded in `runs/20260825T042253Z/chain.json`. Under the seal: `env.json`, `code/`, `scripts/`, `tests/`, `run_all.py`, `data/`, `output/`, `analysis/`, `docs/audit-receipts.md`, `docs/paper/`. Frozen by this rule only, so a change there would not make the check fail: `runs/` (files sealed: 0 of 39); `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.

@@ -26,7 +26,7 @@ python scripts/verify_chain.py
 
 ## Regole
 
-1. **Ogni numero pubblicato è verificato da un test.** Se un numero cambia, cambia il test e spiega il motivo nella pull request.
+1. **Ogni numero pubblicato è verificato da un test.** Se un numero cambia, cambia il test e spiega il motivo nella pull request. Una funzionalità nuova (uno script, un controllo, un'analisi) arriva con un test in `tests/`, aggiunto nella stessa pull request; la CI esegue la suite a ogni pull request.
 2. **Non modificare mai un file congelato.** Congelati: `env.json`, `code/`, `scripts/`, `tests/`, `run_all.py`, `data/`, `output/`, `analysis/`, `docs/audit-receipts.md`, `docs/paper/`, `runs/`. Pubblica ogni correzione in un'errata corrige datata o in una nuova versione, senza modificare l'originale.
 3. **Controlla il sigillo prima e dopo la tua modifica** con `python scripts/verify_chain.py` (il codice di uscita è il numero di discrepanze di hash; deve restare 0). File sotto il sigillo: 68, registrati in `runs/20260825T042253Z/chain.json`. Sotto il sigillo: `env.json`, `code/`, `scripts/`, `tests/`, `run_all.py`, `data/`, `output/`, `analysis/`, `docs/audit-receipts.md`, `docs/paper/`. Congelati solo da questa regola, quindi una modifica lì non farebbe fallire il controllo: `runs/` (file sigillati: 0 su 39); `.github/` e i file della comunità ne restano fuori; se un file sigillato deve cambiare, dillo nella pull request, perché richiede un nuovo sigillo e una nuova versione.
 4. **Nessun dato privato.** Nessun percorso personale, token o indirizzo e-mail privato; l'unica eccezione sono i metadati pubblici dell'autore.
