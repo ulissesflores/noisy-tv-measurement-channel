@@ -23,7 +23,7 @@ python scripts/verify_chain.py
 
 1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
 2. **Never edit a frozen file.** Frozen: `env.json`, `code/`, `scripts/`, `tests/`, `run_all.py`, `data/`, `output/`, `analysis/`, `docs/audit-receipts.md`, `docs/paper/`, `runs/`. A correction goes in a dated erratum or a new version, never in place.
-3. **Check the seal before and after your change** with `python scripts/verify_chain.py` (the exit code is the number of hash mismatches; it must stay 0). The files listed as frozen are under the seal; `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
+3. **Check the seal before and after your change** with `python scripts/verify_chain.py` (the exit code is the number of hash mismatches; it must stay 0). Files under the seal: 68, recorded in `runs/20260825T042253Z/chain.json`. Under the seal: `env.json`, `code/`, `scripts/`, `tests/`, `run_all.py`, `data/`, `output/`, `analysis/`, `docs/audit-receipts.md`, `docs/paper/`. Frozen by this rule only, so a change there would not make the check fail: `runs/` (files sealed: 0 of 39); `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.
 
 ## Welcome
