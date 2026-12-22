@@ -1,0 +1,112 @@
+{
+  "instruments": {
+    "hash:32": {
+      "dim": 32,
+      "floor_rms": 0.2506578345886451,
+      "per_decay": 2.2114300645503207,
+      "per_importance": 2.506578345886451,
+      "n_pairs": 299
+    },
+    "hash:384": {
+      "dim": 384,
+      "floor_rms": 0.0722924582484096,
+      "per_decay": 0.6378005932794568,
+      "per_importance": 0.722924582484096,
+      "n_pairs": 299
+    },
+    "onnx:384": {
+      "dim": 384,
+      "floor_rms": 0.0652752580682561,
+      "per_decay": 0.5758913077674915,
+      "per_importance": 0.6527525806825609,
+      "n_pairs": 299
+    }
+  },
+  "rates": {
+    "hash:32": {
+      "consecutivos": {
+        "k": 35,
+        "n": 299,
+        "rate": 0.11705685618729098
+      },
+      "disjuntos": {
+        "k": 23,
+        "n": 150,
+        "rate": 0.15333333333333332
+      },
+      "disjuntos_impar": {
+        "k": 12,
+        "n": 149,
+        "rate": 0.08053691275167785
+      }
+    },
+    "hash:384": {
+      "consecutivos": {
+        "k": 0,
+        "n": 299,
+        "rate": 0.0
+      },
+      "disjuntos": {
+        "k": 0,
+        "n": 150,
+        "rate": 0.0
+      },
+      "disjuntos_impar": {
+        "k": 0,
+        "n": 149,
+        "rate": 0.0
+      }
+    },
+    "onnx:384": {
+      "consecutivos": {
+        "k": 17,
+        "n": 299,
+        "rate": 0.056856187290969896
+      },
+      "disjuntos": {
+        "k": 9,
+        "n": 150,
+        "rate": 0.06
+      },
+      "disjuntos_impar": {
+        "k": 8,
+        "n": 149,
+        "rate": 0.053691275167785234
+      }
+    }
+  },
+  "decay": 0.1133464894986922,
+  "importance": 0.1,
+  "theta": 0.1,
+  "n_generations": 300,
+  "n_vault": 60,
+  "parity_hash32": 0.028,
+  "parity_onnx": 0.889,
+  "systems": 8,
+  "run_id": "20260825T042253Z",
+  "root": "53ffd351b13d520397f75e734854326389a2a96e72899e74ebaf4cc39db3df6e",
+  "chain_head": "5c84bcfebad69c49b1eda88068e453c9ac52f90b112d38f008a262c59b12ef6f",
+  "stages": 10,
+  "sealed_files": 68,
+  "tests": 37,
+  "tests_by_file": {
+    "test_calibration_numbers.py": 18,
+    "test_harness.py": 14,
+    "test_paper_numbers.py": 5
+  },
+  "tests_run_by_run_all": 19,
+  "temperature": 0.8,
+  "engine": "deepseek/deepseek-v4-flash-0731",
+  "onnx_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "onnx_bytes": 470301610,
+  "figures": 3,
+  "instance": {
+    "sigma": 0.177,
+    "decay": 0.108,
+    "importance": 0.1
+  },
+  "cleanroom_sigma_hash32": 0.17952148761692918,
+  "rank_rho_min": -0.18217636022514072,
+  "rank_rho_max": 0.13527204502814258,
+  "rank_p_min": 0.2615738426157384
+}
