@@ -1,0 +1,13 @@
+The Noisy TV in the Measurement Channel (replication package)
+Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+
+Code (code/, scripts/, tests/, tests_readme/, analysis/*.py, run_all.py) is licensed under the Apache License,
+Version 2.0 (LICENSES/Apache-2.0.txt). The paper text and figures are licensed under Creative Commons Attribution 4.0
+International (LICENSES/CC-BY-4.0.txt). The frozen model-generated evidence has its own notice
+(LICENSES/FROZEN-EVIDENCE.md).
+
+THIRD-PARTY AND RESERVED CONTENT
+--------------------------------
+- Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png, the laboratory's original file, and
+  assets/brand/lab-lockup-dark.png, derived from it by assets/brand/make_brand.py): all rights reserved; outside the
+  Apache-2.0 and CC-BY-4.0 licenses. The README art drawn by code (banner, finding cards and chart) is CC-BY-4.0.
