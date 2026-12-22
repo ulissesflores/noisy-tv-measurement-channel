@@ -37,6 +37,9 @@ jobs:
       - name: Light replication (tests, figures, chain again)
         run: python run_all.py
 
+      - name: README numbers and art (outside the seal)
+        run: python -m unittest discover -s tests_readme
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
