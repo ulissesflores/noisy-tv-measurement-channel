@@ -38,5 +38,6 @@
     }
   ],
   "version": "v1.0.0",
-  "notes": "DUAL LICENSE: code Apache-2.0; paper text and figures CC BY 4.0; frozen third-party-generated evidence under its own notice (LICENSES/FROZEN-EVIDENCE.md), never under the CC BY blanket. access_right flipped from 'closed' to 'open' on 2026-08-26 under the operator's explicit F7 sign-off. The deposit was opened by the v1.0.0-rc1 prerelease with the GitHub-Zenodo integration enabled by the operator; the concept (all-versions) DOI 10.5281/zenodo.22112679 is the citable identifier and always resolves to the latest version."
+  "notes": "DUAL LICENSE: code Apache-2.0; paper text and figures CC BY 4.0; frozen third-party-generated evidence under its own notice (LICENSES/FROZEN-EVIDENCE.md), never under the CC BY blanket. The concept (all-versions) DOI 10.5281/zenodo.22112679 is the citable identifier and always resolves to the latest version.",
+  "imprint_publisher": "Codex Hash Research Laboratory"
 }
