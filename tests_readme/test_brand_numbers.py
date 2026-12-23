@@ -63,6 +63,9 @@ _spec.loader.exec_module(mb)
 NUM = re.compile(r"(?:(?<!\w)[−+-])?\d+(?:[.,]\d+)*")
 TARGET = re.compile(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)')
 
+# The project page exists in five languages; each README links its own.
+SITE_LANG = re.compile(r"ulissesflores\.com/(?:en|es|it|he)/")
+
 
 def _normalize(tok: str) -> str:
     """Return one form for a number: no thousands separator, dot decimal, hyphen as the sign."""
@@ -80,7 +83,7 @@ def _profile(text: str) -> tuple[Counter, Counter, Counter]:
     plain = re.sub(r"`[^`]*`", " ", plain)
     nums = Counter(_normalize(t) for t in NUM.findall(plain))
     targets = Counter(
-        a or b
+        SITE_LANG.sub("ulissesflores.com/", a or b)
         for a, b in TARGET.findall(text)
         if not re.fullmatch(r"README(\.[\w-]+)?\.md", a or b)
         and "img.shields.io" not in (a or b)
@@ -150,14 +153,14 @@ class TestArtFacts(unittest.TestCase):
                         f"{kind} {lang} {theme}",
                     )
 
-    def test_card_captions_fit_in_four_lines(self) -> None:
+    def test_card_captions_fit_in_three_lines(self) -> None:
         """A longer caption would be cut silently by the engine."""
         f = mb.measure()
         for lang, text in mb.SPEC["text"].items():
             variables = mb.SPEC["vars"](f, lang)
             width = 26 if mb.MARKS[lang]["rtl"] else 30
             for caption in text["cards"]:
-                self.assertLessEqual(len(mb.wrap(caption.format(**variables), width)), 4, caption)
+                self.assertLessEqual(len(mb.wrap(caption.format(**variables), width)), 3, caption)
 
     def test_dark_laboratory_mark_is_the_light_one_in_the_dark_ink(self) -> None:
         try:
@@ -176,6 +179,19 @@ class TestArtFacts(unittest.TestCase):
 
 class TestReadmes(unittest.TestCase):
     """The five README files print the same published numbers."""
+
+    def test_the_finding_carries_three_measured_numbers(self) -> None:
+        """The Finding prints the two floors and the size of the audit, and leaves the rest to the table."""
+        f = mb.measure()
+        for lang, name in LANGS.items():
+            text = (ROOT / name).read_text(encoding="utf-8").replace("\u200e", "")
+            finding = re.search(r"> \[!IMPORTANT\]\n((?:> .*\n)+)", text)[1]
+            bold = re.findall(r"\*\*([\d.,]+)\*\*", finding)
+            floors = [
+                mb.fmt(f["instruments"][k]["per_decay"], lang, 3).replace("\u200e", "")
+                for k in ("hash:32", "onnx:384")
+            ]
+            self.assertEqual(bold, [*floors, str(f["systems"])], name)
 
     def test_headlines_in_each_language(self) -> None:
         f = mb.measure()

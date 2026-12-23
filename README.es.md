@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Solo el remuestreo ya mueve la puntuación de recuperación de un embedder de hash (d = 32) en 2,211× un día de decaimiento de recencia." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="La noisy TV en el canal de medición. Solo el remuestreo ya mueve la puntuación de recuperación de un embedder de hash (d=32) en 2,211× un día de decaimiento de recencia." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **Ruido de instrumento sin presupuestar en la instrumentación de motivación intrínseca de agentes de LLM: el problema de la noisy TV, un paso antes de la recompensa.**
@@ -20,15 +20,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** Un embedder, una métrica de desplazamiento y una temperatura de muestreo forman un *instrumento*, y ese
-> instrumento tiene un piso de ruido. Bajo un estímulo idéntico, el embedder de hashing de características con *d* = 32
-> (la configuración de un agente en producción) mueve el término de puntuación de la recuperación en **0,2507
-> RMS**: **2,211×** un día de decaimiento de recencia y **2,507×** un punto de importancia. Un umbral de novedad
-> desnudo, numéricamente igual a un punto de importancia (θ = 0,10), se dispara solo por remuestreo en **15,3% y
-> 8,1%** de los pares de dos particiones disjuntas (paridad *p* = 0,028), e incluso un encoder semántico bien
-> dimensionado gasta **0,576** de un día de decaimiento solo en remuestreo. En una muestra de conveniencia de
-> 8 bases de código públicas de memoria de agentes, ninguna expresa su gate en unidades del piso de su propio
-> instrumento (un «ninguna» acotado a una búsqueda de cuatro términos).
+> **Hallazgo.** Con el mismo prompt muestreado una y otra vez a temperatura 0,8, el embedder de hashing de características
+> con *d* = 32 de un agente en producción movió la puntuación de recuperación el equivalente a **2,211** días de
+> decaimiento de recencia. Un encoder semántico la movió **0,576**. En una muestra de conveniencia de **8** bases de código
+> públicas de memoria de agentes, ninguna expresa el umbral en unidades de su propio piso de ruido (un «ninguna» acotado a
+> una búsqueda de cuatro términos).
 
 > [!WARNING]
 > **Alcance.** Un acervo de 60 notas, un estímulo, una máquina. El mensurando se fijó en una enmienda posterior
@@ -36,7 +32,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="2,211× un día de decaimiento de recencia: piso de remuestreo de la puntuación (hash, d=32); 15,3% / 8,1% de los pares alcanzan o superan un umbral de 0,10 por puro remuestreo (particiones disjuntas: 23/150, 12/149); 0,576 de un día de decaimiento gastados solo en remuestreo por un encoder semántico bien dimensionado (ONNX, d = 384); 0/8 sistemas de memoria de agentes auditados expresan su gate en unidades del piso de su propio instrumento" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="2,211× un día de decaimiento de recencia: piso de ruido, hash d=32; 15,3% / 8,1% de los pares alcanzan el umbral 0,10 por puro remuestreo (23/150, 12/149); 0,576 de un día de decaimiento: mismo piso, encoder semántico (ONNX, d=384); 0/8 bases de memoria auditadas dan el umbral en unidades de su piso de ruido" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Paquete de replicación del artículo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -169,7 +165,7 @@ python3 scripts/verify_chain.py   # código de salida = número de discrepancias
 ```
 
 Sello publicado: ejecución `20260825T042253Z`, raíz `53ffd351b13d5203…`, cabeza de la cadena `5c84bcfebad69c49…`; 68 archivos en 10
-etapas, cada etapa plegada en la siguiente, de modo que un solo byte alterado en cualquier punto mueve la cabeza. El
+etapas, cada etapa plegada en la siguiente, de modo que un byte alterado en cualquiera de los 68 archivos mueve la cabeza. El
 mecanismo está en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). El sello no cubre los README, el arte de `assets/` ni
 `tests_readme/`; esos los comprueba la prueba que lee los datos sellados, y el CI la ejecuta.
 
@@ -214,6 +210,8 @@ licencias; véase el [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página del proyecto](https://ulissesflores.com/es/repositorios/noisy-tv-measurement-channel)
 
 ## Cómo citar
 

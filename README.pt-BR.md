@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Só a reamostragem já move o score de recuperação de um embedder de hash (d = 32) em 2,211× um dia de decaimento de recência." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="A noisy TV no canal de medição. Só a reamostragem já move o score de recuperação de um embedder de hash (d=32) em 2,211× um dia de decaimento de recência." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 **Ruído de instrumento sem orçamento na instrumentação de motivação intrínseca de agentes de LLM: o problema da noisy TV, um passo antes da recompensa.**
@@ -20,14 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Um embedder, uma métrica de deslocamento e uma temperatura de amostragem formam um *instrumento*, e esse
-> instrumento tem um piso de ruído. Sob um estímulo idêntico, o embedder de hashing de atributos com *d* = 32 (a
-> configuração de um agente em produção) move o termo de score da recuperação em **0,2507 RMS**: **2,211×** um
-> dia de decaimento de recência e **2,507×** um ponto de importância. Um limiar de novidade nu, numericamente igual
-> a um ponto de importância (θ = 0,10), dispara só por reamostragem em **15,3% e 8,1%** dos pares de duas
-> partições disjuntas (paridade *p* = 0,028), e até um encoder semântico bem dimensionado gasta **0,576** de um dia
-> de decaimento apenas com reamostragem. Numa amostra de conveniência de 8 bases de código públicas de memória
-> de agentes, nenhuma expressa o seu gate em unidades do piso do próprio instrumento (um "nenhuma" limitado a uma busca
+> **Achado.** Com o mesmo prompt amostrado repetidas vezes à temperatura 0,8, o embedder de hashing de atributos com
+> *d* = 32 de um agente em produção moveu o score de recuperação no equivalente a **2,211** dias de decaimento de
+> recência. Um encoder semântico o moveu em **0,576**. Numa amostra de conveniência de **8** bases de código públicas de
+> memória de agentes, nenhuma expressa o limiar em unidades do próprio piso de ruído (um "nenhuma" limitado a uma busca
 > de quatro termos).
 
 > [!WARNING]
@@ -36,7 +32,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="2,211× um dia de decaimento de recência: o piso de reamostragem do termo de score (hash, d=32); 15,3% / 8,1% dos pares disparam um limiar de 0,10 só por reamostragem, nas duas partições disjuntas (23/150, 12/149); 0,576 de um dia de decaimento gastos só em reamostragem por um encoder semântico bem dimensionado (ONNX, d = 384); 0/8 sistemas de memória de agentes auditados exprimem o gate em unidades do piso do próprio instrumento" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="2,211× um dia de decaimento de recência: piso de ruído do score (hash, d=32); 15,3% / 8,1% dos pares atingem o limiar de 0,10 só por reamostragem (23/150, 12/149); 0,576 de um dia de decaimento: mesmo piso, encoder semântico (ONNX, d=384); 0/8 bases de memória auditadas exprimem o limiar em unidades do seu piso de ruído" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Pacote de replicação do artigo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -164,7 +160,7 @@ python3 scripts/verify_chain.py   # código de saída = número de divergências
 ```
 
 Selo publicado: execução `20260825T042253Z`, raiz `53ffd351b13d5203…`, cabeça da cadeia `5c84bcfebad69c49…`; 68 arquivos em 10
-estágios, cada estágio dobrado no seguinte, de modo que um único byte alterado em qualquer ponto move a cabeça. O
+estágios, cada estágio dobrado no seguinte, de modo que um byte alterado em qualquer dos 68 arquivos move a cabeça. O
 mecanismo está em [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). O selo não cobre os README, a arte de `assets/` nem
 `tests_readme/`; esses são conferidos pelo teste que lê os dados selados, e o CI o executa.
 
@@ -208,6 +204,8 @@ A marca do laboratório fica fora dessas licenças; veja o [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página do projeto](https://ulissesflores.com/repositorios/noisy-tv-measurement-channel)
 
 ## Como citar
 

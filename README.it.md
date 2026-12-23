@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Il solo ricampionamento sposta il punteggio di recupero di un embedder hash (d = 32) di 2,211× un giorno di decadimento di recenza." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="La noisy TV nel canale di misura. Il solo ricampionamento sposta il punteggio di recupero di un embedder hash (d=32) di 2,211× un giorno di decadimento di recenza." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 **Rumore di strumento non messo a budget nella strumentazione della motivazione intrinseca degli agenti LLM: il problema della noisy TV, un passo prima della ricompensa.**
@@ -20,15 +20,11 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Un embedder, una metrica di spostamento e una temperatura di campionamento formano uno *strumento*, e
-> questo strumento ha un rumore di fondo. Sotto uno stimolo identico, l'embedder a feature hashing con *d* = 32 (la
-> configurazione di un agente in produzione) sposta il termine di punteggio del recupero di **0,2507 RMS**:
-> **2,211×** un giorno di decadimento di recenza e **2,507×** un punto di importanza. Una soglia di novità
-> nuda, numericamente pari a un punto di importanza (θ = 0,10), scatta per solo ricampionamento nel **15,3% e
-> 8,1%** delle coppie di due partizioni disgiunte (parità *p* = 0,028), e perfino un encoder semantico ben
-> dimensionato spende **0,576** di un giorno di decadimento soltanto in ricampionamento. In un campione di convenienza di
-> 8 basi di codice pubbliche di memoria per agenti, nessuna esprime il proprio gate in unità del rumore di fondo del
-> proprio strumento (un «nessuna» limitato a una ricerca con quattro termini).
+> **Risultato.** Con lo stesso prompt campionato più volte a temperatura 0,8, l'embedder a feature hashing con *d* = 32 di
+> un agente in produzione ha spostato il punteggio di recupero dell'equivalente di **2,211** giorni di decadimento di
+> recenza. Un encoder semantico lo ha spostato di **0,576**. In un campione di convenienza di **8** basi di codice pubbliche
+> di memoria per agenti, nessuna esprime la soglia in unità del proprio rumore di fondo (un «nessuna» limitato a una ricerca
+> con quattro termini).
 
 > [!WARNING]
 > **Ambito.** Un archivio di 60 note, uno stimolo, una macchina. Il misurando è stato fissato in un emendamento
@@ -36,7 +32,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="2,211× un giorno di decadimento di recenza: rumore di fondo da ricampionamento del punteggio (hash, d=32); 15,3% / 8,1% delle coppie raggiungono la soglia di 0,10 per solo ricampionamento (partizioni disgiunte: 23/150, 12/149); 0,576 di un giorno di decadimento spesi per solo ricampionamento da un encoder semantico ben dimensionato (ONNX, d = 384); 0/8 sistemi di memoria verificati esprimono il gate in unità del rumore di fondo del proprio strumento" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="2,211× un giorno di decadimento di recenza: rumore di fondo (hash, d=32); 15,3% / 8,1% delle coppie toccano la soglia 0,10 per solo ricampionamento (23/150, 12/149); 0,576 di un giorno di decadimento: stesso fondo, encoder semantico (ONNX, d=384); 0/8 basi di memoria verificate danno la soglia in unità del loro rumore di fondo" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Pacchetto di replicazione dell'articolo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -169,7 +165,7 @@ python3 scripts/verify_chain.py   # codice di uscita = numero di discrepanze di 
 ```
 
 Sigillo pubblicato: esecuzione `20260825T042253Z`, radice `53ffd351b13d5203…`, testa della catena `5c84bcfebad69c49…`; 68 file in
-10 stadi, ogni stadio ripiegato nel successivo, così un solo byte alterato in qualunque punto sposta la testa. Il
+10 stadi, ogni stadio ripiegato nel successivo, così un byte alterato in uno qualsiasi dei 68 file sposta la testa. Il
 meccanismo è in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). Il sigillo non copre i README, la grafica di `assets/` né
 `tests_readme/`; questi sono verificati dal test che legge i dati sigillati, e la CI lo esegue.
 
@@ -212,6 +208,8 @@ evidenza congelata generata da modello sotto [un avviso proprio](LICENSES/FROZEN
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/noisy-tv-measurement-channel)
 
 ## Come citare
 

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Resampling alone moves the retrieval score of a d = 32 hash embedder by 2.211× one day of recency decay." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="The noisy TV in the measurement channel. Resampling alone moves the retrieval score of a d=32 hash embedder by 2.211× one day of recency decay." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **Unbudgeted instrument noise in the intrinsic-motivation instrumentation of LLM agents: the noisy-TV problem, one step before the reward.**
@@ -20,14 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** An embedder, a displacement metric and a sampling temperature form an *instrument*, and that instrument
-> has a noise floor. Under an identical stimulus, the feature-hashing embedder at *d* = 32 (the configuration of a
-> deployed agent) moves the retrieval score term by **0.2507 RMS**: **2.211×** one day of recency decay and
-> **2.507×** one importance point. A bare novelty threshold numerically equal to one importance point (θ =
-> 0.10) fires on pure resampling in **15.3% and 8.1%** of the pairs of two disjoint partitions (parity *p* =
-> 0.028), and even a well-dimensioned semantic encoder spends **0.576** of a day of decay on resampling alone.
-> In a convenience sample of 8 public agent-memory codebases, none states its gate in units of its own
-> instrument's floor (a "none" bounded by a four-term search).
+> **Finding.** With the same prompt sampled again and again at temperature 0.8, the *d* = 32 feature-hashing embedder of a
+> deployed agent moved the retrieval score by the equivalent of **2.211** days of recency decay. A semantic encoder moved
+> it by **0.576**. In a convenience sample of **8** public agent-memory codebases, none states its threshold in units of its
+> own noise floor (a "none" bounded by a four-term search).
 
 > [!WARNING]
 > **Scope.** One vault of 60 notes, one stimulus, one host. The measurand was fixed in a dated post-data
@@ -35,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="2.211× one day of recency decay: the resampling floor of the score term (hash, d=32); 15.3% / 8.1% of pairs fire a 0.10 threshold on pure resampling, in the two disjoint partitions (23/150, 12/149); 0.576 of a day of decay spent on resampling alone by a well-dimensioned semantic encoder (ONNX, d = 384); 0/8 audited agent-memory systems state their gate in units of their own instrument's floor" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="2.211× one day of recency decay: noise floor of the score (hash, d=32); 15.3% / 8.1% of pairs reach a 0.10 threshold by resampling alone (23/150, 12/149); 0.576 of a day of decay: same floor, semantic encoder (ONNX, d=384); 0/8 audited memory codebases state the threshold in units of their noise floor" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Replication package for the paper *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -164,7 +160,7 @@ python3 scripts/verify_chain.py   # exit code = number of hash mismatches
 ```
 
 Published seal: run `20260825T042253Z`, root `53ffd351b13d5203…`, chain head `5c84bcfebad69c49…`; 68 files across 10 stages, each
-stage folded into the next, so a single changed byte anywhere moves the head. The mechanism is in
+stage folded into the next, so a changed byte in any of the 68 files moves the head. The mechanism is in
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The seal does not cover the README files, the art in `assets/` or
 `tests_readme/`; those are checked by the test that reads the sealed data, and the CI runs it.
 
@@ -208,6 +204,8 @@ laboratory mark is outside those licences; see [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/noisy-tv-measurement-channel)
 
 ## Citation
 
