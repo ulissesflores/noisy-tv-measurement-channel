@@ -63,6 +63,9 @@ _spec.loader.exec_module(mb)
 NUM = re.compile(r"(?:(?<!\w)[−+-])?\d+(?:[.,]\d+)*")
 TARGET = re.compile(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)')
 
+# The project page exists in five languages; each README links its own.
+SITE_LANG = re.compile(r"ulissesflores\.com/(?:en|es|it|he)/")
+
 
 def _normalize(tok: str) -> str:
     """Return one form for a number: no thousands separator, dot decimal, hyphen as the sign."""
@@ -80,7 +83,7 @@ def _profile(text: str) -> tuple[Counter, Counter, Counter]:
     plain = re.sub(r"`[^`]*`", " ", plain)
     nums = Counter(_normalize(t) for t in NUM.findall(plain))
     targets = Counter(
-        a or b
+        SITE_LANG.sub("ulissesflores.com/", a or b)
         for a, b in TARGET.findall(text)
         if not re.fullmatch(r"README(\.[\w-]+)?\.md", a or b)
         and "img.shields.io" not in (a or b)
@@ -150,14 +153,14 @@ class TestArtFacts(unittest.TestCase):
                         f"{kind} {lang} {theme}",
                     )
 
-    def test_card_captions_fit_in_four_lines(self) -> None:
+    def test_card_captions_fit_in_three_lines(self) -> None:
         """A longer caption would be cut silently by the engine."""
         f = mb.measure()
         for lang, text in mb.SPEC["text"].items():
             variables = mb.SPEC["vars"](f, lang)
             width = 26 if mb.MARKS[lang]["rtl"] else 30
             for caption in text["cards"]:
-                self.assertLessEqual(len(mb.wrap(caption.format(**variables), width)), 4, caption)
+                self.assertLessEqual(len(mb.wrap(caption.format(**variables), width)), 3, caption)
 
     def test_dark_laboratory_mark_is_the_light_one_in_the_dark_ink(self) -> None:
         try:
@@ -176,6 +179,19 @@ class TestArtFacts(unittest.TestCase):
 
 class TestReadmes(unittest.TestCase):
     """The five README files print the same published numbers."""
+
+    def test_the_finding_carries_three_measured_numbers(self) -> None:
+        """The Finding prints the two floors and the size of the audit, and leaves the rest to the table."""
+        f = mb.measure()
+        for lang, name in LANGS.items():
+            text = (ROOT / name).read_text(encoding="utf-8").replace("\u200e", "")
+            finding = re.search(r"> \[!IMPORTANT\]\n((?:> .*\n)+)", text)[1]
+            bold = re.findall(r"\*\*([\d.,]+)\*\*", finding)
+            floors = [
+                mb.fmt(f["instruments"][k]["per_decay"], lang, 3).replace("\u200e", "")
+                for k in ("hash:32", "onnx:384")
+            ]
+            self.assertEqual(bold, [*floors, str(f["systems"])], name)
 
     def test_headlines_in_each_language(self) -> None:
         f = mb.measure()
@@ -232,6 +248,39 @@ class TestReadmes(unittest.TestCase):
             ]
             for token in expected:
                 self.assertTrue(token in text, f"{name} lacks {token}")
+
+    def test_each_cell_sits_in_its_own_row(self) -> None:
+        """Read the results table cell by cell, so a changed number fails where it stands."""
+        f = mb.measure()
+        rows = ("hash:32", "onnx:384", "hash:384")
+        for lang, name in LANGS.items():
+            text = (ROOT / name).read_text(encoding="utf-8").replace("\u200e", "")
+            table = re.search(r"\n\|[^\n]*θ[^\n]*\|\n\|[-:| ]+\|\n((?:\|[^\n]*\|\n){3})", text)[1]
+            for key, line in zip(rows, table.splitlines(), strict=True):
+                cells = [c.strip() for c in line.strip("|").split("|")]
+                row = f["instruments"][key]
+                values = [
+                    mb.fmt(row["floor_rms"], lang, 4),
+                    mb.fmt(row["per_decay"], lang, 3),
+                    mb.fmt(row["per_importance"], lang, 3),
+                ]
+                self.assertEqual(cells[1:4], [v.replace("\u200e", "") for v in values], name)
+                rates = f["rates"][key]
+                cuts = ("disjuntos", "disjuntos_impar") if key == "hash:32" else ()
+                used = [rates[c] for c in (*cuts, "consecutivos")]
+                fired = [f"{r['k']}/{r['n']}" for r in used]
+                percent = [mb.fmt(r["rate"] * 100, lang, 1).replace("\u200e", "") for r in used]
+                if key == "hash:384":
+                    percent = ["0"]
+                self.assertEqual(re.findall(r"\d+/\d+", cells[4]), fired, name)
+                self.assertEqual(re.findall(r"([\d.,]+)%", cells[4]), percent, name)
+                parity = {"hash:32": f["parity_hash32"], "onnx:384": f["parity_onnx"]}.get(key)
+                shown = [] if parity is None else [mb.fmt(parity, lang, 3).replace("\u200e", "")]
+                self.assertEqual(re.findall(r"\*p\* = ([\d.,]+\d)", cells[4]), shown, name)
+                self.assertEqual("ONNX" in cells[0], key == "onnx:384", name)
+                self.assertIn(f"*d* = {row['dim']}", cells[0], name)
+            theta = mb.fmt(0.1, lang, 2).replace("\u200e", "")
+            self.assertRegex(text, r"\|[^|\n]*θ = " + re.escape(theta) + r"[^|\n]*\|\n\|[-:]", name)
 
     def test_seal_tests_and_instance_numbers(self) -> None:
         f = mb.measure()

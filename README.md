@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Resampling alone moves the retrieval score of a d = 32 hash embedder by 2.211× one day of recency decay." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="noisy-tv-measurement-channel: Resampling alone moves the retrieval score of a d=32 hash embedder by 2.211× one day of recency decay." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
 **Unbudgeted instrument noise in the intrinsic-motivation instrumentation of LLM agents: the noisy-TV problem, one step before the reward.**
@@ -20,14 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** An embedder, a displacement metric and a sampling temperature form an *instrument*, and that instrument
-> has a noise floor. Under an identical stimulus, the feature-hashing embedder at *d* = 32 (the configuration of a
-> deployed agent) moves the retrieval score term by **0.2507 RMS**: **2.211×** one day of recency decay and
-> **2.507×** one importance point. A bare novelty threshold numerically equal to one importance point (θ =
-> 0.10) fires on pure resampling in **15.3% and 8.1%** of the pairs of two disjoint partitions (parity *p* =
-> 0.028), and even a well-dimensioned semantic encoder spends **0.576** of a day of decay on resampling alone.
-> In a convenience sample of 8 public agent-memory codebases, none states its gate in units of its own
-> instrument's floor (a "none" bounded by a four-term search).
+> **Finding.** With the same prompt sampled again and again at temperature 0.8, a clean-room *d* = 32 embedder that hashes
+> the whole text moved the retrieval score by **2.211**× one day of recency decay (RMS). A semantic encoder (*d* = 384) moved
+> it by **0.576**×. In a convenience sample of **8** public agent-memory codebases, none states a threshold in units of its
+> own noise floor (a "none" bounded by a four-term search).
 
 > [!WARNING]
 > **Scope.** One vault of 60 notes, one stimulus, one host. The measurand was fixed in a dated post-data
@@ -35,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="2.211× one day of recency decay: the resampling floor of the score term (hash, d=32); 15.3% / 8.1% of pairs fire a 0.10 threshold on pure resampling, in the two disjoint partitions (23/150, 12/149); 0.576 of a day of decay spent on resampling alone by a well-dimensioned semantic encoder (ONNX, d = 384); 0/8 audited agent-memory systems state their gate in units of their own instrument's floor" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="2.211× one day of recency decay: noise floor of the score (hash, d=32); 15.3% / 8.1% of pairs reach a 0.10 threshold by resampling alone (hash, d=32); 0.576 of a day of decay: same floor, semantic encoder (ONNX, d=384); 0/8 audited memory codebases state a threshold in units of their noise floor" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Replication package for the paper *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -57,7 +53,7 @@ Intrinsic-Motivation Instrumentation of LLM Agents* (Codex Hash Research Laborat
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="Floor of the retrieval-score term on pure resampling, in days of recency decay: One day of recency decay (reference) 1.000; Hash embedder, d = 32 (deployed) 2.211; Hash embedder, d = 384 (control) 0.638; Semantic encoder (ONNX), d = 384 0.576" src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="Floor of the retrieval-score term on pure resampling, as a multiple of one day of recency decay: One day of recency decay (reference) 1.000; Hash embedder, d = 32 2.211; Hash embedder, d = 384 (control) 0.638; Semantic encoder (ONNX), d = 384 0.576" src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 ## See it work
@@ -75,7 +71,7 @@ Intrinsic-Motivation Instrumentation of LLM Agents* (Codex Hash Research Laborat
 |---|---|
 | Stimulus | one fixed prompt, 300 generations, temperature 0.8, engine `deepseek/deepseek-v4-flash-0731` with the provider pinned; generated once, then frozen |
 | Vault | 60 notes; 299 consecutive pairs, or 150 and 149 in the two disjoint partitions |
-| Instruments | feature hashing at *d* = 32 (the deployed configuration), feature hashing at *d* = 384 (dimensional control), the ONNX sentence encoder `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` at *d* = 384 |
+| Instruments | whole-text hashing at *d* = 32, whole-text hashing at *d* = 384 (dimensional control), the ONNX sentence encoder `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` at *d* = 384 |
 | Signals | one day of recency decay = 0.1133; one importance point = 0.100; threshold θ = 0.10 |
 | Seal | run `20260825T042253Z`, 68 files in 10 stages |
 | Tests | 37 (pytest); `run_all.py` runs 19 of them |
@@ -111,35 +107,34 @@ The heavy track (`python3 run_all.py --with-rederive`) is described in [`REPRODU
 
 ## Results
 
-| Instrument | Floor of the score term (RMS) | In days of decay | In importance points | Firing rate of θ = 0.10 on the repetition null |
+| Instrument | Floor of the score term (RMS) | × one day of decay | In importance points | Firing rate of θ = 0.10 on the repetition null |
 |---|---:|---:|---:|---|
-| feature hashing, *d* = 32 (the deployed configuration) | 0.2507 | 2.211 | 2.507 | **15.3% and 8.1%**: the two disjoint partitions (23/150 and 12/149), the primary presentation because the parity test rejects exchangeability (*p* = 0.028); aggregate 11.7% over consecutive pairs (35/299) |
+| whole-text hashing, *d* = 32 | 0.2507 | 2.211 | 2.507 | **15.3% and 8.1%**: the two disjoint partitions (23/150 and 12/149), the primary presentation because the parity test rejects exchangeability (*p* = 0.028); aggregate 11.7% over consecutive pairs (35/299) |
 | ONNX sentence encoder, *d* = 384 | 0.0653 | 0.576 | 0.653 | **5.7%** (17/299; parity *p* = 0.889, so the test finds no difference between the two partitions) |
-| feature hashing, *d* = 384 (dimensional control) | 0.0723 | 0.638 | 0.723 | **0%** (0/299) |
+| whole-text hashing, *d* = 384 (dimensional control) | 0.0723 | 0.638 | 0.723 | **0%** (0/299) |
 
-Every figure in this table, in the pictures and in the Finding is read from
-[`output/calibration.json`](output/calibration.json) and
-[`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) by
-[`assets/brand/make_brand.py`](assets/brand/make_brand.py) and locked by
-[`tests_readme/test_brand_numbers.py`](tests_readme/test_brand_numbers.py). The two parity *p*-values are the exception:
+With whole-text hashing, any change to the text, even one byte, gives an unrelated vector.
+
+The pictures are drawn from [`output/calibration.json`](output/calibration.json) and
+[`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) by [`assets/brand/make_brand.py`](assets/brand/make_brand.py);
+[`tests_readme/`](tests_readme/) compares every cell of this table with those files. The two parity *p*-values are the exception:
 no script of this repository computes them; they are printed by the sealed paper (Section 7.1), and the test reads them
 from the DOCX. The claim-to-file map of the post-data analysis is [`analysis/README.md`](analysis/README.md). The threshold θ = 0.10 and the audit verdict 0/8 are declared constants, not computed.
 
-The two measurands differ: the floor columns are the RMS change of one query-note cosine; the firing column is the rate at which the change of the *top-4 coverage* (mean of the four highest similarities, clamped to [0, 1]) reaches θ. For feature hashing at *d* = 32 that coverage has its own floor of 0.0647 RMS, so θ = 0.10 is 1.545 coverage floors, not 0.399 score floors.
+The two measurands differ: the floor columns are the RMS change of one query-note cosine; the firing column is the rate at which the change of the *top-4 coverage* (mean of the four highest similarities, clamped to [0, 1]) reaches θ. For whole-text hashing at *d* = 32 that coverage has its own floor of 0.0647 RMS, so θ = 0.10 is 1.545 coverage floors, not 0.399 score floors.
 
 ## What is and is not claimed
 
 **Claimed.** In this vault, with these instruments, under this protocol: the resampling floor of the score term is
 measurable, analytically predictable at ‖δ‖/√*d* where the encoder is isotropic (measured/predicted 0.997 and 1.001 for the two hash instruments; the semantic encoder's floor is 1.82× its isotropic prediction), and larger than the signals it is compared against at *d* = 32; a bare
-threshold equal to one importance point fires on pure resampling at a rate incompatible with zero; the rankings that triggers receive show only small, non-significant rank correlations across instruments (Spearman ρ from −0.18 to 0.14, permutation *p* ≥ 0.26); and
+threshold equal to one importance point fires on pure resampling at a rate incompatible with zero (hash *d* = 32 and ONNX; the *d* = 384 hash fires 0/299); the rankings that triggers receive show only small, non-significant rank correlations across instruments (Spearman ρ from −0.18 to 0.14, permutation *p* ≥ 0.26); and
 none of the 8 audited systems states its gate in units of the floor.
 
 **Not claimed.** That a deployed agent is *captured* in closed loop: this measurement makes the hypothesis testable, it
 does not demonstrate it. Nothing about embedding anisotropy, hubness or the all-but-the-top lineage is new here; Section
 3 of the paper draws that boundary reference by reference. The headline numbers are computed under a **post-data
 amendment** to the measurand and are exploratory rather than pre-registered. The audit is a convenience sample, not a
-census; its "none" is bounded by four search terms, and LangChain, LlamaIndex and AutoGPT were not swept. One host, one
-production embedder, one encoder family, one frozen vault: every interval is conditional on that vault.
+census; its "none" is bounded by four search terms, and LangChain, LlamaIndex and AutoGPT were not swept. One host, one whole-text hash, one encoder family, one frozen vault: every interval is conditional on that vault.
 
 **Frozen.** The corpora were generated once, by the engine pinned in the pre-registration's amended engine line, and are
 read as bytes: re-deriving calls no API. Raw generated text of the measured instance is never published, only
@@ -149,9 +144,10 @@ schema-contracted numeric derivatives, with the SHA-256 of every private origina
 
 The question came out of a running system: a private autonomous-agent codebase whose production retrieval instrument is a
 feature-hashing embedder at *d* = 32, and whose source records a measured cosine noise of σ = 0.177 against 0.108
-for one day of decay and 0.100 for one importance point. That instance is **corroboration, not the anchor**: the
-clean-room harness in this repository measures 0.1795 for the same instrument family without access to the private
-code. The instance contributes sanitized numeric derivatives only
+for one day of decay (as that instance measures it) and 0.100 for one importance point. That instance is where the
+question came from. The harness here hashes the whole text, not its features: it measures 0.1795 without access to the
+private code and does not reproduce that instrument. The paper calls the harness instrument feature hashing; the code
+that ran hashes the whole text. The instance contributes sanitized numeric derivatives only
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), whitelist fail-closed schema in
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), each one cleared by human inspection before sealing. The earlier
 public software artifact of that instance is archived at
@@ -164,7 +160,7 @@ python3 scripts/verify_chain.py   # exit code = number of hash mismatches
 ```
 
 Published seal: run `20260825T042253Z`, root `53ffd351b13d5203…`, chain head `5c84bcfebad69c49…`; 68 files across 10 stages, each
-stage folded into the next, so a single changed byte anywhere moves the head. The mechanism is in
+stage folded into the next, so a changed byte in any of the 68 files moves the head. The mechanism is in
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). The seal does not cover the README files, the art in `assets/` or
 `tests_readme/`; those are checked by the test that reads the sealed data, and the CI runs it.
 
@@ -208,6 +204,8 @@ laboratory mark is outside those licences; see [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/noisy-tv-measurement-channel)
 
 ## Citation
 

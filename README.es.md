@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Solo el remuestreo ya mueve la puntuación de recuperación de un embedder de hash (d = 32) en 2,211× un día de decaimiento de recencia." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="noisy-tv-measurement-channel: Solo el remuestreo ya mueve la puntuación de recuperación de un embedder de hash (d=32) en 2,211× un día de decaimiento de recencia." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **Ruido de instrumento sin presupuestar en la instrumentación de motivación intrínseca de agentes de LLM: el problema de la noisy TV, un paso antes de la recompensa.**
@@ -20,15 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** Un embedder, una métrica de desplazamiento y una temperatura de muestreo forman un *instrumento*, y ese
-> instrumento tiene un piso de ruido. Bajo un estímulo idéntico, el embedder de hashing de características con *d* = 32
-> (la configuración de un agente en producción) mueve el término de puntuación de la recuperación en **0,2507
-> RMS**: **2,211×** un día de decaimiento de recencia y **2,507×** un punto de importancia. Un umbral de novedad
-> desnudo, numéricamente igual a un punto de importancia (θ = 0,10), se dispara solo por remuestreo en **15,3% y
-> 8,1%** de los pares de dos particiones disjuntas (paridad *p* = 0,028), e incluso un encoder semántico bien
-> dimensionado gasta **0,576** de un día de decaimiento solo en remuestreo. En una muestra de conveniencia de
-> 8 bases de código públicas de memoria de agentes, ninguna expresa su gate en unidades del piso de su propio
-> instrumento (un «ninguna» acotado a una búsqueda de cuatro términos).
+> **Hallazgo.** Con el mismo prompt muestreado una y otra vez a temperatura 0,8, un embedder de sala limpia con *d* = 32, que
+> aplica hash al texto completo, movió la puntuación de recuperación en **2,211**× un día de decaimiento de recencia (RMS). Un
+> encoder semántico (*d* = 384) la movió en **0,576**×. En una muestra de conveniencia de **8** bases de código públicas de memoria
+> de agentes, ninguna expresa un umbral en unidades de su propio piso de ruido (un «ninguna» acotado a una búsqueda de cuatro términos).
 
 > [!WARNING]
 > **Alcance.** Un acervo de 60 notas, un estímulo, una máquina. El mensurando se fijó en una enmienda posterior
@@ -36,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="2,211× un día de decaimiento de recencia: piso de remuestreo de la puntuación (hash, d=32); 15,3% / 8,1% de los pares alcanzan o superan un umbral de 0,10 por puro remuestreo (particiones disjuntas: 23/150, 12/149); 0,576 de un día de decaimiento gastados solo en remuestreo por un encoder semántico bien dimensionado (ONNX, d = 384); 0/8 sistemas de memoria de agentes auditados expresan su gate en unidades del piso de su propio instrumento" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="2,211× un día de decaimiento de recencia: piso de ruido, hash d=32; 15,3% / 8,1% de los pares alcanzan el umbral 0,10 por puro remuestreo (hash, d=32); 0,576 de un día de decaimiento: mismo piso, encoder semántico (ONNX, d=384); 0/8 bases de memoria auditadas dan un umbral en unidades de su piso de ruido" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Paquete de replicación del artículo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -60,7 +55,7 @@ español.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
-  <img alt="Piso del término de puntuación de recuperación en remuestreo puro, en días de decaimiento de recencia: Un día de decaimiento de recencia (referencia) 1,000; Embedder de hash, d = 32 (en producción) 2,211; Embedder de hash, d = 384 (control) 0,638; Encoder semántico (ONNX), d = 384 0,576" src="assets/brand/chart-es-light.svg" width="100%">
+  <img alt="Piso del término de puntuación de recuperación en remuestreo puro, en múltiplos de un día de decaimiento de recencia: Un día de decaimiento de recencia (referencia) 1,000; Embedder de hash, d = 32 2,211; Embedder de hash, d = 384 (control) 0,638; Encoder semántico (ONNX), d = 384 0,576" src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
 ## Véalo funcionar
@@ -78,7 +73,7 @@ español.
 |---|---|
 | Estímulo | un prompt fijo, 300 generaciones, temperatura 0,8, motor `deepseek/deepseek-v4-flash-0731` con el proveedor fijado; generado una vez y congelado |
 | Acervo | 60 notas; 299 pares consecutivos, o 150 y 149 en las dos particiones disjuntas |
-| Instrumentos | hashing de características con *d* = 32 (la configuración en producción), hashing de características con *d* = 384 (control dimensional), el encoder de frases ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con *d* = 384 |
+| Instrumentos | hash del texto completo con *d* = 32, hash del texto completo con *d* = 384 (control dimensional), el encoder de frases ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con *d* = 384 |
 | Señales | un día de decaimiento de recencia = 0,1133; un punto de importancia = 0,100; umbral θ = 0,10 |
 | Sello | ejecución `20260825T042253Z`, 68 archivos en 10 etapas |
 | Pruebas | 37 (pytest); `run_all.py` ejecuta 19 de ellas |
@@ -115,26 +110,27 @@ tests`. La vía pesada (`python3 run_all.py --with-rederive`) está descrita en
 
 ## Resultados
 
-| Instrumento | Piso del término de puntuación (RMS) | En días de decaimiento | En puntos de importancia | Tasa de disparo de θ = 0,10 en el nulo de repetición |
+| Instrumento | Piso del término de puntuación (RMS) | × un día de decaimiento | En puntos de importancia | Tasa de disparo de θ = 0,10 en el nulo de repetición |
 |---|---:|---:|---:|---|
-| hashing de características, *d* = 32 (la configuración en producción) | 0,2507 | 2,211 | 2,507 | **15,3% y 8,1%**: las dos particiones disjuntas (23/150 y 12/149), la presentación principal porque la prueba de paridad rechaza la intercambiabilidad (*p* = 0,028); agregado de 11,7% sobre pares consecutivos (35/299) |
+| hash del texto completo, *d* = 32 | 0,2507 | 2,211 | 2,507 | **15,3% y 8,1%**: las dos particiones disjuntas (23/150 y 12/149), la presentación principal porque la prueba de paridad rechaza la intercambiabilidad (*p* = 0,028); agregado de 11,7% sobre pares consecutivos (35/299) |
 | encoder semántico ONNX, *d* = 384 | 0,0653 | 0,576 | 0,653 | **5,7%** (17/299; paridad *p* = 0,889, por lo que la prueba no encuentra diferencia entre las dos particiones) |
-| hashing de características, *d* = 384 (control dimensional) | 0,0723 | 0,638 | 0,723 | **0%** (0/299) |
+| hash del texto completo, *d* = 384 (control dimensional) | 0,0723 | 0,638 | 0,723 | **0%** (0/299) |
 
-Cada cifra de esta tabla, de las imágenes y del Hallazgo se lee de [`output/calibration.json`](output/calibration.json) y
-de [`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) mediante
-[`assets/brand/make_brand.py`](assets/brand/make_brand.py) y queda fijada por
-[`tests_readme/test_brand_numbers.py`](tests_readme/test_brand_numbers.py). Los dos valores *p* de paridad son la
+Con el hash del texto completo, cualquier cambio en el texto, aun de un byte, da un vector sin relación con el anterior.
+
+Las imágenes se dibujan desde [`output/calibration.json`](output/calibration.json) y
+[`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) con [`assets/brand/make_brand.py`](assets/brand/make_brand.py);
+[`tests_readme/`](tests_readme/) compara cada celda de esta tabla con esos archivos. Los dos valores *p* de paridad son la
 excepción: ningún script de este repositorio los calcula; los imprime el artículo sellado (Sección 7.1), y la prueba los
 lee del DOCX. El mapa afirmación-archivo del análisis posterior a los datos es [`analysis/README.md`](analysis/README.md). El umbral θ = 0,10 y el veredicto 0/8 de la auditoría son constantes declaradas, no calculadas.
 
-Las dos medidas difieren: las columnas de piso son la variación RMS de un coseno consulta-nota; la columna de disparo es la tasa a la que la variación de la *cobertura top-4* (media de las cuatro mayores similitudes, acotada a [0; 1]) alcanza θ. En hashing de atributos con *d* = 32 esa cobertura tiene su propio piso de 0,0647 RMS, de modo que θ = 0,10 equivale a 1,545 pisos de cobertura, no a 0,399 pisos de puntuación.
+Las dos medidas difieren: las columnas de piso son la variación RMS de un coseno consulta-nota; la columna de disparo es la tasa a la que la variación de la *cobertura top-4* (media de las cuatro mayores similitudes, acotada a [0; 1]) alcanza θ. En el hash del texto completo con *d* = 32 esa cobertura tiene su propio piso de 0,0647 RMS, de modo que θ = 0,10 equivale a 1,545 pisos de cobertura, no a 0,399 pisos de puntuación.
 
 ## Qué se afirma y qué no
 
 **Se afirma.** En este acervo, con estos instrumentos, bajo este protocolo: el piso de remuestreo del término de
 puntuación es medible, predecible analíticamente en ‖δ‖/√*d* cuando el encoder es isótropo (medido/predicho 0,997 y 1,001 en los dos instrumentos de hash; el piso del encoder semántico es 1,82× su predicción isótropa) y mayor que las señales con las que se compara en *d* = 32;
-un umbral desnudo igual a un punto de importancia se dispara solo por remuestreo a una tasa incompatible con cero; las ordenaciones de los disparadores muestran, entre instrumentos, solo correlaciones de rangos pequeñas y no significativas (ρ de Spearman de −0,18 a 0,14, *p*
+un umbral desnudo igual a un punto de importancia se dispara solo por remuestreo a una tasa incompatible con cero (hash *d* = 32 y ONNX; el hash *d* = 384 se dispara 0/299); las ordenaciones de los disparadores muestran, entre instrumentos, solo correlaciones de rangos pequeñas y no significativas (ρ de Spearman de −0,18 a 0,14, *p*
 de permutación ≥ 0,26); y ninguno de los 8 sistemas auditados expresa su gate en unidades del piso.
 
 **No se afirma.** Que un agente en producción esté *capturado* en lazo cerrado: esta medición vuelve comprobable la
@@ -142,10 +138,10 @@ hipótesis, no la demuestra. Nada sobre anisotropía de embeddings, hubness o el
 Sección 3 del artículo traza esa frontera referencia por referencia. Las cifras principales se calculan bajo una
 **enmienda posterior a los datos** al mensurando y son exploratorias, no prerregistradas. La auditoría es una muestra de
 conveniencia, no un censo; su «ninguna» está acotada a cuatro términos de búsqueda, y LangChain, LlamaIndex y AutoGPT no
-se barrieron. Una máquina, un embedder de producción, una familia de encoder, un acervo congelado: todo intervalo es
+se barrieron. Una máquina, un hash del texto completo, una familia de encoder, un acervo congelado: todo intervalo es
 condicional a ese acervo.
 
-**Congelado.** Los corpus se generaron una vez, con el motor fijado en la línea de motor enmendada de la prerregistro,
+**Congelado.** Los corpus se generaron una vez, con el motor fijado en la línea de motor enmendada del prerregistro,
 y se leen como bytes: re-derivar no llama a ninguna API. El texto bruto generado por la instancia medida nunca se
 publica, solo derivados numéricos con esquema con contrato verificable, con el SHA-256 de cada original privado fijado en el manifiesto
 de la ejecución.
@@ -154,9 +150,10 @@ de la ejecución.
 
 La pregunta salió de un sistema en funcionamiento: una base de código privada de agente autónomo cuyo instrumento de
 recuperación en producción es un embedder de hashing de características con *d* = 32, y cuyo código fuente registra un
-ruido de coseno medido de σ = 0,177 frente a 0,108 de un día de decaimiento y 0,100 de un punto de importancia.
-Esa instancia es **corroboración, no el ancla**: el arnés de sala limpia de este repositorio mide 0,1795 para la misma
-familia de instrumento, sin acceso al código privado. La instancia aporta solo derivados numéricos higienizados
+ruido de coseno medido de σ = 0,177 frente a 0,108 de un día de decaimiento (según la propia instancia) y 0,100 de un punto de importancia.
+Esa instancia es el origen de la pregunta. El arnés de aquí aplica hash al texto completo, no a sus características: mide
+0,1795 sin acceso al código privado y no reproduce aquel instrumento. El artículo llama hashing de características al
+instrumento del arnés; el código que se ejecutó aplica hash al texto completo. La instancia aporta solo derivados numéricos higienizados
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), esquema que solo admite campos autorizados y rechaza los datos si falla la validación en
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), cada uno liberado por inspección humana antes del sello. El
 artefacto de software público anterior de esa instancia está archivado en
@@ -169,7 +166,7 @@ python3 scripts/verify_chain.py   # código de salida = número de discrepancias
 ```
 
 Sello publicado: ejecución `20260825T042253Z`, raíz `53ffd351b13d5203…`, cabeza de la cadena `5c84bcfebad69c49…`; 68 archivos en 10
-etapas, cada etapa plegada en la siguiente, de modo que un solo byte alterado en cualquier punto mueve la cabeza. El
+etapas, cada etapa plegada en la siguiente, de modo que un byte alterado en cualquiera de los 68 archivos mueve la cabeza. El
 mecanismo está en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). El sello no cubre los README, el arte de `assets/` ni
 `tests_readme/`; esos los comprueba la prueba que lee los datos sellados, y el CI la ejecuta.
 
@@ -185,7 +182,7 @@ tests/                   37 pruebas: arnés, cifras publicadas, fijaciones de la
 tests_readme/            la prueba que fija las cifras y el arte del README (fuera del sello)
 assets/brand/            banner, tarjetas y gráfico en cinco idiomas, dibujados por make_brand.py
 assets/demo/             grabaciones de terminal (fuera del sello: imprimen el sello)
-data/PREREGISTRATION.md  prerregistro, sellada antes de cualquier etapa de datos
+data/PREREGISTRATION.md  prerregistro, sellado antes de cualquier etapa de datos
 data/AMENDMENT-*.md      enmiendas posteriores a los datos: sustituyen, nunca editan
 data/frozen/             los corpus y los derivados higienizados de la instancia
 output/                  puntuaciones, calibración y las 3 figuras publicadas
@@ -214,6 +211,8 @@ licencias; véase el [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página del proyecto](https://ulissesflores.com/es/repositorios/noisy-tv-measurement-channel)
 
 ## Cómo citar
 

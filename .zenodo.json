@@ -1,6 +1,6 @@
 {
-  "title": "The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents — paper + replication package",
-  "description": "The noisy-TV pathology of curiosity-driven agents is analyzed in the MEASUREMENT channel: before any reward exists, the instrumentation of intrinsic motivation (embedder, displacement/coverage metric, sampling temperature) carries an irreducible noise floor, and the motivational trigger can be a function of measurement noise rather than epistemic gap. Ships a local-engine harness (open-weights, no external API), sanitized numeric derivatives of the measured instance under a fail-closed schema contract with origin hashes pinned in the run manifest, a two-family pre-registration, and a staged Merkle-tree + Haber-Stornetta hash-chain provenance seal (scripts/verify_chain.py, RFC 6962 domain separation). Paper in English, licensed CC BY 4.0; code under Apache-2.0. The private originals of the measured instance never leave the operator's machine; the published derivatives are numeric only.",
+  "title": "The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the Intrinsic-Motivation Instrumentation of LLM Agents — replication package",
+  "description": "The noisy-TV pathology of curiosity-driven agents is analyzed in the MEASUREMENT channel: before any reward exists, the instrumentation of intrinsic motivation (embedder, displacement/coverage metric, sampling temperature) carries an irreducible noise floor, and the motivational trigger can be a function of measurement noise rather than epistemic gap. Ships a clean-room harness over corpora generated once by a hosted model (DeepSeek via OpenRouter) and then frozen, sanitized numeric derivatives of the measured instance under a fail-closed schema contract with origin hashes pinned in the run manifest, a two-family pre-registration, and a staged Merkle-tree + Haber-Stornetta hash-chain provenance seal (scripts/verify_chain.py, RFC 6962 domain separation). Paper in English, licensed CC BY 4.0; code under Apache-2.0. The private originals of the measured instance never leave the operator's machine; the published derivatives are numeric only.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
@@ -37,7 +37,7 @@
       "resource_type": "software"
     }
   ],
-  "version": "v1.0.0",
+  "version": "1.0.0",
   "notes": "DUAL LICENSE: code Apache-2.0; paper text and figures CC BY 4.0; frozen third-party-generated evidence under its own notice (LICENSES/FROZEN-EVIDENCE.md), never under the CC BY blanket. The concept (all-versions) DOI 10.5281/zenodo.22112679 is the citable identifier and always resolves to the latest version.",
   "imprint_publisher": "Codex Hash Research Laboratory"
 }

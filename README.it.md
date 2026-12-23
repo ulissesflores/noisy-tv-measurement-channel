@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="noisy-tv-measurement-channel: Il solo ricampionamento sposta il punteggio di recupero di un embedder hash (d = 32) di 2,211× un giorno di decadimento di recenza." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="noisy-tv-measurement-channel: Il solo ricampionamento sposta il punteggio di recupero di un embedder hash (d=32) di 2,211× un giorno di decadimento di recenza." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
 **Rumore di strumento non messo a budget nella strumentazione della motivazione intrinseca degli agenti LLM: il problema della noisy TV, un passo prima della ricompensa.**
@@ -20,15 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Un embedder, una metrica di spostamento e una temperatura di campionamento formano uno *strumento*, e
-> questo strumento ha un rumore di fondo. Sotto uno stimolo identico, l'embedder a feature hashing con *d* = 32 (la
-> configurazione di un agente in produzione) sposta il termine di punteggio del recupero di **0,2507 RMS**:
-> **2,211×** un giorno di decadimento di recenza e **2,507×** un punto di importanza. Una soglia di novità
-> nuda, numericamente pari a un punto di importanza (θ = 0,10), scatta per solo ricampionamento nel **15,3% e
-> 8,1%** delle coppie di due partizioni disgiunte (parità *p* = 0,028), e perfino un encoder semantico ben
-> dimensionato spende **0,576** di un giorno di decadimento soltanto in ricampionamento. In un campione di convenienza di
-> 8 basi di codice pubbliche di memoria per agenti, nessuna esprime il proprio gate in unità del rumore di fondo del
-> proprio strumento (un «nessuna» limitato a una ricerca con quattro termini).
+> **Risultato.** Con lo stesso prompt campionato più volte a temperatura 0,8, un embedder in sala pulita con *d* = 32, che
+> calcola l'hash dell'intero testo, ha spostato il punteggio di recupero di **2,211**× un giorno di decadimento di recenza (RMS).
+> Un encoder semantico (*d* = 384) lo ha spostato di **0,576**×. In un campione di convenienza di **8** basi di codice pubbliche di
+> memoria per agenti, nessuna esprime una soglia in unità del proprio rumore di fondo (un «nessuna» limitato a una ricerca con quattro termini).
 
 > [!WARNING]
 > **Ambito.** Un archivio di 60 note, uno stimolo, una macchina. Il misurando è stato fissato in un emendamento
@@ -36,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="2,211× un giorno di decadimento di recenza: rumore di fondo da ricampionamento del punteggio (hash, d=32); 15,3% / 8,1% delle coppie raggiungono la soglia di 0,10 per solo ricampionamento (partizioni disgiunte: 23/150, 12/149); 0,576 di un giorno di decadimento spesi per solo ricampionamento da un encoder semantico ben dimensionato (ONNX, d = 384); 0/8 sistemi di memoria verificati esprimono il gate in unità del rumore di fondo del proprio strumento" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="2,211× un giorno di decadimento di recenza: rumore di fondo (hash, d=32); 15,3% / 8,1% delle coppie toccano la soglia 0,10 per solo ricampionamento (hash, d=32); 0,576 di un giorno di decadimento: stesso fondo, encoder semantico (ONNX, d=384); 0/8 basi di memoria verificate danno una soglia in unità del loro rumore di fondo" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Pacchetto di replicazione dell'articolo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -60,7 +55,7 @@ un'edizione in italiano.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-it-dark.svg">
-  <img alt="Rumore di fondo del termine di punteggio di recupero con solo ricampionamento, in giorni di decadimento di recenza: Un giorno di decadimento di recenza (riferimento) 1,000; Embedder hash, d = 32 (in produzione) 2,211; Embedder hash, d = 384 (controllo) 0,638; Encoder semantico (ONNX), d = 384 0,576" src="assets/brand/chart-it-light.svg" width="100%">
+  <img alt="Rumore di fondo del termine di punteggio di recupero con solo ricampionamento, in multipli di un giorno di decadimento di recenza: Un giorno di decadimento di recenza (riferimento) 1,000; Embedder hash, d = 32 2,211; Embedder hash, d = 384 (controllo) 0,638; Encoder semantico (ONNX), d = 384 0,576" src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
 ## Guardalo all'opera
@@ -78,7 +73,7 @@ un'edizione in italiano.
 |---|---|
 | Stimolo | un prompt fisso, 300 generazioni, temperatura 0,8, motore `deepseek/deepseek-v4-flash-0731` con il provider fissato; generato una volta e congelato |
 | Archivio | 60 note; 299 coppie consecutive, oppure 150 e 149 nelle due partizioni disgiunte |
-| Strumenti | feature hashing con *d* = 32 (la configurazione in produzione), feature hashing con *d* = 384 (controllo dimensionale), l'encoder di frasi ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con *d* = 384 |
+| Strumenti | hash dell'intero testo con *d* = 32, hash dell'intero testo con *d* = 384 (controllo dimensionale), l'encoder di frasi ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` con *d* = 384 |
 | Segnali | un giorno di decadimento di recenza = 0,1133; un punto di importanza = 0,100; soglia θ = 0,10 |
 | Sigillo | esecuzione `20260825T042253Z`, 68 file in 10 stadi |
 | Test | 37 (pytest); `run_all.py` ne esegue 19 |
@@ -115,26 +110,27 @@ pytest tests`. Il percorso pesante (`python3 run_all.py --with-rederive`) è des
 
 ## Risultati
 
-| Strumento | Rumore di fondo del termine di punteggio (RMS) | In giorni di decadimento | In punti di importanza | Frequenza di scatto di θ = 0,10 sul nullo di ripetizione |
+| Strumento | Rumore di fondo del termine di punteggio (RMS) | × un giorno di decadimento | In punti di importanza | Frequenza di scatto di θ = 0,10 sul nullo di ripetizione |
 |---|---:|---:|---:|---|
-| feature hashing, *d* = 32 (la configurazione in produzione) | 0,2507 | 2,211 | 2,507 | **15,3% e 8,1%**: le due partizioni disgiunte (23/150 e 12/149), la presentazione principale perché il test di parità respinge la scambiabilità (*p* = 0,028); aggregato 11,7% su coppie consecutive (35/299) |
+| hash dell'intero testo, *d* = 32 | 0,2507 | 2,211 | 2,507 | **15,3% e 8,1%**: le due partizioni disgiunte (23/150 e 12/149), la presentazione principale perché il test di parità respinge la scambiabilità (*p* = 0,028); aggregato 11,7% su coppie consecutive (35/299) |
 | encoder semantico ONNX, *d* = 384 | 0,0653 | 0,576 | 0,653 | **5,7%** (17/299; parità *p* = 0,889, quindi il test non trova differenze tra le due partizioni) |
-| feature hashing, *d* = 384 (controllo dimensionale) | 0,0723 | 0,638 | 0,723 | **0%** (0/299) |
+| hash dell'intero testo, *d* = 384 (controllo dimensionale) | 0,0723 | 0,638 | 0,723 | **0%** (0/299) |
 
-Ogni cifra di questa tabella, delle immagini e del Risultato è letta da [`output/calibration.json`](output/calibration.json)
-e da [`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) tramite
-[`assets/brand/make_brand.py`](assets/brand/make_brand.py) ed è bloccata da
-[`tests_readme/test_brand_numbers.py`](tests_readme/test_brand_numbers.py). I due valori *p* di parità sono
+Con l'hash dell'intero testo, qualsiasi modifica del testo, anche di un byte, dà un vettore senza relazione con il precedente.
+
+Le immagini sono disegnate da [`output/calibration.json`](output/calibration.json) e
+[`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) con [`assets/brand/make_brand.py`](assets/brand/make_brand.py);
+[`tests_readme/`](tests_readme/) confronta ogni cella di questa tabella con quei file. I due valori *p* di parità sono
 l'eccezione: nessuno script di questo repository li calcola; li stampa l'articolo sigillato (Sezione 7.1), e il test li
 legge dal DOCX. La mappa affermazione-file dell'analisi successiva ai dati è [`analysis/README.md`](analysis/README.md). La soglia θ = 0,10 e il verdetto 0/8 dell'audit sono costanti dichiarate, non calcolate.
 
-Le due misure differiscono: le colonne del rumore di fondo sono la variazione RMS di un coseno interrogazione-nota; la colonna di scatto è la frequenza con cui la variazione della *copertura top-4* (media delle quattro similarità maggiori, limitata a [0; 1]) raggiunge θ. Per il feature hashing a *d* = 32 questa copertura ha un proprio rumore di fondo di 0,0647 RMS, per cui θ = 0,10 equivale a 1,545 volte il rumore di fondo della copertura, non a 0,399 volte quello del punteggio.
+Le due misure differiscono: le colonne del rumore di fondo sono la variazione RMS di un coseno interrogazione-nota; la colonna di scatto è la frequenza con cui la variazione della *copertura top-4* (media delle quattro similarità maggiori, limitata a [0; 1]) raggiunge θ. Per l'hash dell'intero testo a *d* = 32 questa copertura ha un proprio rumore di fondo di 0,0647 RMS, per cui θ = 0,10 equivale a 1,545 volte il rumore di fondo della copertura, non a 0,399 volte quello del punteggio.
 
 ## Che cosa si afferma e che cosa no
 
 **Affermato.** In questo archivio, con questi strumenti, sotto questo protocollo: il rumore di fondo da ricampionamento del termine di punteggio è misurabile, prevedibile analiticamente in ‖δ‖/√*d* quando l'encoder è isotropo (misurato/previsto 0,997 e 1,001 nei due strumenti di hash; il rumore di fondo dell'encoder semantico è 1,82× la previsione isotropa) e maggiore dei segnali con cui è confrontato a
 *d* = 32; una soglia nuda pari a un punto di importanza scatta per solo ricampionamento con una frequenza incompatibile
-con zero; le graduatorie dei trigger mostrano, tra gli strumenti, solo correlazioni di rango piccole e non significative (ρ di Spearman da −0,18 a
+con zero (hash *d* = 32 e ONNX; l'hash *d* = 384 scatta 0/299); le graduatorie dei trigger mostrano, tra gli strumenti, solo correlazioni di rango piccole e non significative (ρ di Spearman da −0,18 a
 0,14, *p* di permutazione ≥ 0,26); e nessuno degli 8 sistemi verificati esprime il proprio gate in
 unità del rumore di fondo.
 
@@ -143,7 +139,7 @@ verificabile, non la dimostra. Nulla sull'anisotropia degli embedding, sull'hubn
 nuovo qui; la Sezione 3 dell'articolo traccia questo confine riferimento per riferimento. Le cifre principali sono
 calcolate sotto un **emendamento successivo ai dati** al misurando e sono esplorative, non preregistrate. L'audit è un
 campione di convenienza, non un censimento; il suo «nessuno» è limitato a quattro termini di ricerca, e LangChain, LlamaIndex
-e AutoGPT non sono stati esaminati. Una macchina, un embedder di produzione, una famiglia di encoder, un archivio
+e AutoGPT non sono stati esaminati. Una macchina, un hash dell'intero testo, una famiglia di encoder, un archivio
 congelato: ogni intervallo è condizionato a quell'archivio.
 
 **Congelato.** I corpus sono stati generati una volta, dal motore fissato nella riga di motore emendata della
@@ -155,9 +151,10 @@ fissato nel manifesto dell'esecuzione.
 
 La domanda è nata da un sistema in funzione: una base di codice privata di agente autonomo il cui strumento di
 recupero in produzione è un embedder a feature hashing con *d* = 32, e il cui codice sorgente registra un rumore di
-coseno misurato di σ = 0,177 contro 0,108 per un giorno di decadimento e 0,100 per un punto di importanza.
-Quell'istanza è **corroborazione, non l'ancora**: il banco di prova in sala pulita di questo repository misura 0,1795
-per la stessa famiglia di strumento, senza accesso al codice privato. L'istanza contribuisce solo con derivati numerici
+coseno misurato di σ = 0,177 contro 0,108 per un giorno di decadimento (misurato dall'istanza stessa) e 0,100 per un punto di importanza.
+Quell'istanza è l'origine della domanda. Il banco di prova qui calcola l'hash dell'intero testo, non delle sue feature:
+misura 0,1795 senza accesso al codice privato e non riproduce quello strumento. L'articolo chiama feature hashing lo
+strumento del banco di prova; il codice eseguito calcola l'hash dell'intero testo. L'istanza contribuisce solo con derivati numerici
 sanificati ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), schema che ammette soltanto i campi autorizzati e rifiuta i dati in caso di errore di validazione in [`schema/dataset_schema.md`](schema/dataset_schema.md)), ciascuno approvato da ispezione umana prima del
 sigillo. L'artefatto software pubblico precedente di quell'istanza è archiviato in
 [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607).
@@ -169,7 +166,7 @@ python3 scripts/verify_chain.py   # codice di uscita = numero di discrepanze di 
 ```
 
 Sigillo pubblicato: esecuzione `20260825T042253Z`, radice `53ffd351b13d5203…`, testa della catena `5c84bcfebad69c49…`; 68 file in
-10 stadi, ogni stadio ripiegato nel successivo, così un solo byte alterato in qualunque punto sposta la testa. Il
+10 stadi, ogni stadio ripiegato nel successivo, così un byte alterato in uno qualsiasi dei 68 file sposta la testa. Il
 meccanismo è in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). Il sigillo non copre i README, la grafica di `assets/` né
 `tests_readme/`; questi sono verificati dal test che legge i dati sigillati, e la CI lo esegue.
 
@@ -212,6 +209,8 @@ evidenza congelata generata da modello sotto [un avviso proprio](LICENSES/FROZEN
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/noisy-tv-measurement-channel)
 
 ## Come citare
 
