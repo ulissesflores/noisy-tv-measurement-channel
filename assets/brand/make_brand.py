@@ -8,7 +8,7 @@ Draws every picture of the README from the repository's own data files: ``output
 ``analysis/v3_disjoint_ci.json`` (the firing rates), ``docs/audit-receipts.md`` (the audited systems) and, for the two
 parity p-values that no script of the repository computes, the sealed paper itself
 (``docs/paper/paper-final-en.docx``); no number is typed by hand. Claim map ("no picture without a claim"): banner and
-card 1, the floor of the score term of the d = 32 hash embedder on pure resampling, in days of recency decay; card 2, the
+card 1, the floor of the score term of the d = 32 hash embedder on pure resampling, as a multiple of one day of recency decay; card 2, the
 rate at which a threshold of one importance point fires on pure resampling, per disjoint pair partition; card 3, the
 same floor for the semantic encoder; card 4, how many of the audited systems state their gate in units of their own
 instrument's floor; the chart, the floors of the three instruments against one day of decay.
@@ -107,6 +107,10 @@ def wrap(s: str, width: int) -> list[str]:
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
+    if rtl:
+        # "plaintext" takes the direction from the first letter: the mark keeps a line that starts
+        # with a Latin word running from right to left.
+        s = "\u200f" + s
     if rtl and anchor in ("start", "end"):
         anchor = "end" if anchor == "start" else "start"
     fam = MONO if mono else FONT
@@ -496,11 +500,11 @@ SPEC = {
             chips="clean-room harness  \u00b7  pre-registered, then amended in the open  \u00b7  sealed SHA-256 chain",
             cards=[
                 "one day of recency decay: noise floor of the score (hash, d=32)",
-                "of pairs reach a 0.10 threshold by resampling alone ({k1}/{n1}, {k2}/{n2})",
+                "of pairs reach a 0.10 threshold by resampling alone (hash, d=32)",
                 "of a day of decay: same floor, semantic encoder (ONNX, d=384)",
                 "audited memory codebases state the threshold in units of their noise floor",
             ],
-            chart_title="Floor of the retrieval-score term on pure resampling, in days of recency decay",
+            chart_title="Floor of the retrieval-score term on pure resampling, as a multiple of one day of recency decay",
             note="Measurand fixed in a dated post-data amendment: exploratory, not pre-registered. Conditional on one vault and one stimulus.",
         ),
         "pt-BR": dict(
@@ -509,11 +513,11 @@ SPEC = {
             chips="arcabou\u00e7o de sala limpa  \u00b7  pr\u00e9-registrado e emendado \u00e0s claras  \u00b7  cadeia SHA-256 selada",
             cards=[
                 "um dia de decaimento de recência: piso de ruído do score (hash, d=32)",
-                "dos pares atingem o limiar de 0,10 só por reamostragem ({k1}/{n1}, {k2}/{n2})",
+                "dos pares atingem o limiar de 0,10 só por reamostragem (hash, d=32)",
                 "de um dia de decaimento: mesmo piso, encoder semântico (ONNX, d=384)",
                 "bases de memória auditadas exprimem o limiar em unidades do seu piso de ruído",
             ],
-            chart_title="Piso do termo de score de recupera\u00e7\u00e3o em reamostragem pura, em dias de decaimento de rec\u00eancia",
+            chart_title="Piso do termo de score de recupera\u00e7\u00e3o em reamostragem pura, em múltiplos de um dia de decaimento de recência",
             note="Mensurando fixado em emenda p\u00f3s-dados datada: explorat\u00f3rio, n\u00e3o pr\u00e9-registrado. Condicional a um cofre e a um est\u00edmulo.",
         ),
         "es": dict(
@@ -522,11 +526,11 @@ SPEC = {
             chips="arn\u00e9s de sala limpia  \u00b7  preinscrito y enmendado a la vista  \u00b7  cadena SHA-256 sellada",
             cards=[
                 "un día de decaimiento de recencia: piso de ruido, hash d=32",
-                "de los pares alcanzan el umbral 0,10 por puro remuestreo ({k1}/{n1}, {k2}/{n2})",
+                "de los pares alcanzan el umbral 0,10 por puro remuestreo (hash, d=32)",
                 "de un día de decaimiento: mismo piso, encoder semántico (ONNX, d=384)",
                 "bases de memoria auditadas dan el umbral en unidades de su piso de ruido",
             ],
-            chart_title="Piso del t\u00e9rmino de puntuaci\u00f3n de recuperaci\u00f3n en remuestreo puro, en d\u00edas de decaimiento de recencia",
+            chart_title="Piso del t\u00e9rmino de puntuaci\u00f3n de recuperaci\u00f3n en remuestreo puro, en múltiplos de un día de decaimiento de recencia",
             note="Mensurando fijado en una enmienda posterior a los datos y fechada: exploratorio, no preinscrito. Condicional a un acervo y a un est\u00edmulo.",
         ),
         "it": dict(
@@ -535,25 +539,25 @@ SPEC = {
             chips="banco di prova in sala pulita  \u00b7  preregistrato e emendato alla luce del sole  \u00b7  catena SHA-256 sigillata",
             cards=[
                 "un giorno di decadimento di recenza: rumore di fondo (hash, d=32)",
-                "delle coppie toccano la soglia 0,10 per solo ricampionamento ({k1}/{n1}, {k2}/{n2})",
+                "delle coppie toccano la soglia 0,10 per solo ricampionamento (hash, d=32)",
                 "di un giorno di decadimento: stesso fondo, encoder semantico (ONNX, d=384)",
                 "basi di memoria verificate danno la soglia in unità del loro rumore di fondo",
             ],
-            chart_title="Rumore di fondo del termine di punteggio di recupero con solo ricampionamento, in giorni di decadimento di recenza",
+            chart_title="Rumore di fondo del termine di punteggio di recupero con solo ricampionamento, in multipli di un giorno di decadimento di recenza",
             note="Misurando fissato in un emendamento successivo ai dati, datato: esplorativo, non preregistrato. Condizionato a un archivio e a uno stimolo.",
         ),
         "he": dict(
             title="\u05d4\u05d8\u05dc\u05d5\u05d5\u05d9\u05d6\u05d9\u05d4 \u05d4\u05e8\u05d5\u05e2\u05e9\u05ea \u05d1\u05e2\u05e8\u05d5\u05e5 \u05d4\u05de\u05d3\u05d9\u05d3\u05d4",
-            tag="דגימה חוזרת בלבד מזיזה את ציון האחזור של מודל גיבוב בממד 32 בשווה ערך ל-{x} ימים של דעיכת עדכניות.",
+            tag="דגימה חוזרת בלבד מזיזה את ציון האחזור של מודל גיבוב בממד 32 פי {x} מיום אחד של דעיכת עדכניות.",
             chips="\u05de\u05e2\u05e8\u05da \u05d1\u05d3\u05d9\u05e7\u05d4 \u05d1\u05e1\u05d1\u05d9\u05d1\u05d4 \u05e0\u05e7\u05d9\u05d9\u05d4  \u00b7  \u05e0\u05e8\u05e9\u05dd \u05de\u05e8\u05d0\u05e9 \u05d5\u05ea\u05d5\u05e7\u05df \u05d1\u05d2\u05dc\u05d5\u05d9  \u00b7  \u05e9\u05e8\u05e9\u05e8\u05ea SHA-256 \u05d7\u05ea\u05d5\u05de\u05d4",
             cards=[
                 "יום אחד של דעיכת עדכניות: רצפת הרעש של הציון, גיבוב d=32",
-                "מהזוגות מגיעים לסף 0.10 מדגימה חוזרת בלבד: {k1}/{n1} ו-{k2}/{n2}",
+                "מהזוגות מגיעים לסף 0.10 מדגימה חוזרת בלבד (גיבוב, d=32)",
                 "מיום דעיכה: אותה רצפה, מקודד סמנטי (ONNX, d=384)",
                 "מבסיסי הקוד שנבדקו מבטאים את הסף ביחידות של רצפת הרעש שלהם",
             ],
-            chart_title="\u05e8\u05e6\u05e4\u05ea \u05d1\u05d9\u05d8\u05d5\u05d9 \u05d4\u05e6\u05d9\u05d5\u05df \u05d1\u05d0\u05d7\u05d6\u05d5\u05e8 \u05d1\u05d3\u05d2\u05d9\u05de\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea \u05d1\u05dc\u05d1\u05d3, \u05d1\u05d9\u05de\u05d9 \u05d3\u05e2\u05d9\u05db\u05ea \u05e2\u05d3\u05db\u05e0\u05d9\u05d5\u05ea",
-            note="\u05d4\u05de\u05d3\u05d3 \u05e0\u05e7\u05d1\u05e2 \u05d1\u05ea\u05d9\u05e7\u05d5\u05df \u05de\u05d0\u05d5\u05d7\u05e8 \u05de\u05ea\u05d5\u05d0\u05e8\u05da: \u05d7\u05e7\u05e8\u05e0\u05d9, \u05dc\u05d0 \u05e0\u05e8\u05e9\u05dd \u05de\u05e8\u05d0\u05e9. \u05ea\u05dc\u05d5\u05d9 \u05d1\u05d0\u05d5\u05e1\u05e3 \u05d0\u05d7\u05d3 \u05d5\u05d1\u05d9\u05d7\u05d9\u05d3\u05ea \u05d2\u05d5\u05e8\u05dd \u05d0\u05d7\u05ea.",
+            chart_title="\u05e8\u05e6\u05e4\u05ea \u05d1\u05d9\u05d8\u05d5\u05d9 \u05d4\u05e6\u05d9\u05d5\u05df \u05d1\u05d0\u05d7\u05d6\u05d5\u05e8 בדגימה חוזרת בלבד, בכפולות של יום אחד של דעיכת עדכניות",
+            note="\u05d4\u05de\u05d3\u05d3 \u05e0\u05e7\u05d1\u05e2 \u05d1\u05ea\u05d9\u05e7\u05d5\u05df \u05de\u05d0\u05d5\u05d7\u05e8 \u05de\u05ea\u05d5\u05d0\u05e8\u05da: \u05d7\u05e7\u05e8\u05e0\u05d9, \u05dc\u05d0 \u05e0\u05e8\u05e9\u05dd \u05de\u05e8\u05d0\u05e9. \u05ea\u05dc\u05d5\u05d9 \u05d1\u05d0\u05d5\u05e1\u05e3 \u05d0\u05d7\u05d3 ובגירוי אחד.",
         ),
     },
     "cards": [
@@ -594,11 +598,11 @@ SPEC = {
             },
             {
                 "label": _row(
-                    "Hash embedder, d = 32 (deployed)",
-                    "Embedder de hash, d = 32 (em produ\u00e7\u00e3o)",
-                    "Embedder de hash, d = 32 (en producci\u00f3n)",
-                    "Embedder hash, d = 32 (in produzione)",
-                    "\u05de\u05d5\u05d3\u05dc \u05d4\u05d8\u05de\u05e2\u05d4 \u05de\u05d1\u05d5\u05e1\u05e1 \u05d2\u05d9\u05d1\u05d5\u05d1, d = 32 (\u05d1\u05d9\u05d9\u05e6\u05d5\u05e8)",
+                    "Hash embedder, d = 32",
+                    "Embedder de hash, d = 32",
+                    "Embedder de hash, d = 32",
+                    "Embedder hash, d = 32",
+                    "\u05de\u05d5\u05d3\u05dc \u05d4\u05d8\u05de\u05e2\u05d4 \u05de\u05d1\u05d5\u05e1\u05e1 \u05d2\u05d9\u05d1\u05d5\u05d1, d = 32",
                 ),
                 "value": lambda f: f["instruments"]["hash:32"]["per_decay"],
                 "tone": "acc",

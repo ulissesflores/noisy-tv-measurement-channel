@@ -249,6 +249,29 @@ class TestReadmes(unittest.TestCase):
             for token in expected:
                 self.assertTrue(token in text, f"{name} lacks {token}")
 
+    def test_each_cell_sits_in_its_own_row(self) -> None:
+        """Read the results table cell by cell, so a changed number fails where it stands."""
+        f = mb.measure()
+        rows = ("hash:32", "onnx:384", "hash:384")
+        for lang, name in LANGS.items():
+            text = (ROOT / name).read_text(encoding="utf-8").replace("\u200e", "")
+            table = re.search(r"\n\|[^\n]*θ[^\n]*\|\n\|[-:| ]+\|\n((?:\|[^\n]*\|\n){3})", text)[1]
+            for key, line in zip(rows, table.splitlines(), strict=True):
+                cells = [c.strip() for c in line.strip("|").split("|")]
+                row = f["instruments"][key]
+                values = [
+                    mb.fmt(row["floor_rms"], lang, 4),
+                    mb.fmt(row["per_decay"], lang, 3),
+                    mb.fmt(row["per_importance"], lang, 3),
+                ]
+                self.assertEqual(cells[1:4], [v.replace("\u200e", "") for v in values], name)
+                rates = f["rates"][key]
+                used = list(rates.values()) if key == "hash:32" else [rates["consecutivos"]]
+                fired = Counter(f"{r['k']}/{r['n']}" for r in used)
+                self.assertEqual(Counter(re.findall(r"\d+/\d+", cells[4])), fired, name)
+                printed = {t.replace(",", ".") for t in re.findall(r"([\d.,]+)%", cells[4])}
+                self.assertEqual({float(t) for t in printed}, {round(r["rate"] * 100, 1) for r in used})
+
     def test_seal_tests_and_instance_numbers(self) -> None:
         f = mb.measure()
         for name in LANGS.values():

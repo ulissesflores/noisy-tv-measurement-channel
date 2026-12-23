@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="A noisy TV no canal de medição. Só a reamostragem já move o score de recuperação de um embedder de hash (d=32) em 2,211× um dia de decaimento de recência." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="noisy-tv-measurement-channel: Só a reamostragem já move o score de recuperação de um embedder de hash (d=32) em 2,211× um dia de decaimento de recência." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 **Ruído de instrumento sem orçamento na instrumentação de motivação intrínseca de agentes de LLM: o problema da noisy TV, um passo antes da recompensa.**
@@ -20,11 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Com o mesmo prompt amostrado repetidas vezes à temperatura 0,8, o embedder de hashing de atributos com
-> *d* = 32 de um agente em produção moveu o score de recuperação no equivalente a **2,211** dias de decaimento de
-> recência. Um encoder semântico o moveu em **0,576**. Numa amostra de conveniência de **8** bases de código públicas de
-> memória de agentes, nenhuma expressa o limiar em unidades do próprio piso de ruído (um "nenhuma" limitado a uma busca
-> de quatro termos).
+> **Achado.** Com o mesmo prompt amostrado repetidas vezes à temperatura 0,8, um embedder de sala limpa com *d* = 32, que
+> faz hash do texto inteiro, moveu o score de recuperação em **2,211**× um dia de decaimento de recência (RMS). Um encoder
+> semântico (*d* = 384) o moveu em **0,576**×. Numa amostra de conveniência de **8** bases de código públicas de memória de
+> agentes, nenhuma expressa um gate em unidades do próprio piso de ruído (um "nenhuma" limitado a uma busca de quatro termos).
 
 > [!WARNING]
 > **Escopo.** Um cofre de 60 notas, um estímulo, uma máquina. O mensurando foi fixado numa emenda pós-dados
@@ -32,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="2,211× um dia de decaimento de recência: piso de ruído do score (hash, d=32); 15,3% / 8,1% dos pares atingem o limiar de 0,10 só por reamostragem (23/150, 12/149); 0,576 de um dia de decaimento: mesmo piso, encoder semântico (ONNX, d=384); 0/8 bases de memória auditadas exprimem o limiar em unidades do seu piso de ruído" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="2,211× um dia de decaimento de recência: piso de ruído do score (hash, d=32); 15,3% / 8,1% dos pares atingem o limiar de 0,10 só por reamostragem (hash, d=32); 0,576 de um dia de decaimento: mesmo piso, encoder semântico (ONNX, d=384); 0/8 bases de memória auditadas exprimem o limiar em unidades do seu piso de ruído" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Pacote de replicação do artigo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -54,7 +53,7 @@ vem aqui em [PDF](docs/paper/paper-final-en.pdf) e [DOCX](docs/paper/paper-final
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-pt-BR-dark.svg">
-  <img alt="Piso do termo de score de recuperação em reamostragem pura, em dias de decaimento de recência: Um dia de decaimento de recência (referência) 1,000; Embedder de hash, d = 32 (em produção) 2,211; Embedder de hash, d = 384 (controle) 0,638; Encoder semântico (ONNX), d = 384 0,576" src="assets/brand/chart-pt-BR-light.svg" width="100%">
+  <img alt="Piso do termo de score de recuperação em reamostragem pura, em múltiplos de um dia de decaimento de recência: Um dia de decaimento de recência (referência) 1,000; Embedder de hash, d = 32 2,211; Embedder de hash, d = 384 (controle) 0,638; Encoder semântico (ONNX), d = 384 0,576" src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
 ## Veja funcionando
@@ -72,7 +71,7 @@ vem aqui em [PDF](docs/paper/paper-final-en.pdf) e [DOCX](docs/paper/paper-final
 |---|---|
 | Estímulo | um prompt fixo, 300 gerações, temperatura 0,8, motor `deepseek/deepseek-v4-flash-0731` com o provedor fixado; gerado uma vez e congelado |
 | Cofre | 60 notas; 299 pares consecutivos, ou 150 e 149 nas duas partições disjuntas |
-| Instrumentos | hashing de atributos com *d* = 32 (a configuração em produção), hashing de atributos com *d* = 384 (controle dimensional), o encoder de frases ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` com *d* = 384 |
+| Instrumentos | hash do texto inteiro com *d* = 32, hash do texto inteiro com *d* = 384 (controle dimensional), o encoder de frases ONNX `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` com *d* = 384 |
 | Sinais | um dia de decaimento de recência = 0,1133; um ponto de importância = 0,100; limiar θ = 0,10 |
 | Selo | execução `20260825T042253Z`, 68 arquivos em 10 estágios |
 | Testes | 37 (pytest); o `run_all.py` roda 19 deles |
@@ -108,26 +107,27 @@ trilha pesada (`python3 run_all.py --with-rederive`) está descrita em [`REPRODU
 
 ## Resultados
 
-| Instrumento | Piso do termo de score (RMS) | Em dias de decaimento | Em pontos de importância | Taxa de disparo de θ = 0,10 no nulo de repetição |
+| Instrumento | Piso do termo de score (RMS) | × um dia de decaimento | Em pontos de importância | Taxa de disparo de θ = 0,10 no nulo de repetição |
 |---|---:|---:|---:|---|
-| hashing de atributos, *d* = 32 (a configuração em produção) | 0,2507 | 2,211 | 2,507 | **15,3% e 8,1%**: as duas partições disjuntas (23/150 e 12/149), a apresentação principal porque o teste de paridade rejeita a permutabilidade (*p* = 0,028); agregado de 11,7% em pares consecutivos (35/299) |
+| hash do texto inteiro, *d* = 32 | 0,2507 | 2,211 | 2,507 | **15,3% e 8,1%**: as duas partições disjuntas (23/150 e 12/149), a apresentação principal porque o teste de paridade rejeita a permutabilidade (*p* = 0,028); agregado de 11,7% em pares consecutivos (35/299) |
 | encoder semântico ONNX, *d* = 384 | 0,0653 | 0,576 | 0,653 | **5,7%** (17/299; paridade *p* = 0,889, então o teste não encontra diferença entre as duas partições) |
-| hashing de atributos, *d* = 384 (controle dimensional) | 0,0723 | 0,638 | 0,723 | **0%** (0/299) |
+| hash do texto inteiro, *d* = 384 (controle dimensional) | 0,0723 | 0,638 | 0,723 | **0%** (0/299) |
 
-Todo número desta tabela, das imagens e do Achado é lido de [`output/calibration.json`](output/calibration.json) e de
-[`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) por
-[`assets/brand/make_brand.py`](assets/brand/make_brand.py) e travado por
-[`tests_readme/test_brand_numbers.py`](tests_readme/test_brand_numbers.py). Os dois valores *p* de paridade são a
+No hash do texto inteiro, qualquer mudança no texto, mesmo de um byte, dá um vetor sem relação com o anterior.
+
+As imagens são desenhadas a partir de [`output/calibration.json`](output/calibration.json) e de
+[`analysis/v3_disjoint_ci.json`](analysis/v3_disjoint_ci.json) por [`assets/brand/make_brand.py`](assets/brand/make_brand.py);
+[`tests_readme/`](tests_readme/) compara cada célula desta tabela com esses arquivos. Os dois valores *p* de paridade são a
 exceção: nenhum script deste repositório os calcula; quem os imprime é o artigo selado (Seção 7.1), e o teste os lê do
 DOCX. O mapa afirmação-arquivo da análise pós-dados é [`analysis/README.md`](analysis/README.md). O limiar θ = 0,10 e o veredito 0/8 da auditoria são constantes declaradas, não calculadas.
 
-As duas medidas diferem: as colunas de piso são a variação RMS de um cosseno consulta-nota; a coluna de disparo é a taxa em que a variação da *cobertura top-4* (média das quatro maiores similaridades, limitada a [0; 1]) alcança θ. Em hashing de atributos com *d* = 32 essa cobertura tem piso próprio de 0,0647 RMS, de modo que θ = 0,10 equivale a 1,545 pisos de cobertura, não a 0,399 pisos de score.
+As duas medidas diferem: as colunas de piso são a variação RMS de um cosseno consulta-nota; a coluna de disparo é a taxa em que a variação da *cobertura top-4* (média das quatro maiores similaridades, limitada a [0; 1]) alcança θ. No hash do texto inteiro com *d* = 32 essa cobertura tem piso próprio de 0,0647 RMS, de modo que θ = 0,10 equivale a 1,545 pisos de cobertura, não a 0,399 pisos de score.
 
 ## O que é e o que não é afirmado
 
 **Afirmado.** Neste cofre, com estes instrumentos, sob este protocolo: o piso de reamostragem do termo de score é
 mensurável, previsível analiticamente em ‖δ‖/√*d* quando o encoder é isotrópico (medido/previsto 0,997 e 1,001 nos dois instrumentos de hash; o piso do encoder semântico é 1,82× a previsão isotrópica) e maior que os sinais com que é comparado em *d* = 32; um limiar nu
-igual a um ponto de importância dispara só por reamostragem a uma taxa incompatível com zero; as ordenações dos gatilhos mostram, entre os instrumentos, apenas correlações de postos pequenas e não significativas (ρ de Spearman de −0,18 a 0,14, *p* de permutação ≥
+igual a um ponto de importância dispara só por reamostragem a uma taxa incompatível com zero (hash *d* = 32 e ONNX; o hash *d* = 384 dispara 0/299); as ordenações dos gatilhos mostram, entre os instrumentos, apenas correlações de postos pequenas e não significativas (ρ de Spearman de −0,18 a 0,14, *p* de permutação ≥
 0,26); e nenhum dos 8 sistemas auditados expressa o seu gate em unidades do piso.
 
 **Não afirmado.** Que um agente em produção esteja *capturado* em circuito fechado: esta medição torna a hipótese
@@ -145,7 +145,7 @@ derivados numéricos com esquema com contrato verificável, com o SHA-256 de cad
 
 A pergunta saiu de um sistema em funcionamento: uma base de código privada de agente autônomo cujo instrumento de
 recuperação em produção é um embedder de hashing de atributos com *d* = 32, e cujo código-fonte registra um ruído de
-cosseno medido de σ = 0,177 contra 0,108 de um dia de decaimento e 0,100 de um ponto de importância. Essa
+cosseno medido de σ = 0,177 contra 0,108 de um dia de decaimento (na medida da própria instância) e 0,100 de um ponto de importância. Essa
 instância é **corroboração, não a âncora**: o arcabouço de sala limpa deste repositório mede 0,1795 para a mesma
 família de instrumento, sem acesso ao código privado. A instância contribui só com derivados numéricos higienizados
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), esquema que só aceita campos explicitamente autorizados e rejeita os dados em caso de falha na validação em
