@@ -266,11 +266,21 @@ class TestReadmes(unittest.TestCase):
                 ]
                 self.assertEqual(cells[1:4], [v.replace("\u200e", "") for v in values], name)
                 rates = f["rates"][key]
-                used = list(rates.values()) if key == "hash:32" else [rates["consecutivos"]]
-                fired = Counter(f"{r['k']}/{r['n']}" for r in used)
-                self.assertEqual(Counter(re.findall(r"\d+/\d+", cells[4])), fired, name)
-                printed = {t.replace(",", ".") for t in re.findall(r"([\d.,]+)%", cells[4])}
-                self.assertEqual({float(t) for t in printed}, {round(r["rate"] * 100, 1) for r in used})
+                cuts = ("disjuntos", "disjuntos_impar") if key == "hash:32" else ()
+                used = [rates[c] for c in (*cuts, "consecutivos")]
+                fired = [f"{r['k']}/{r['n']}" for r in used]
+                percent = [mb.fmt(r["rate"] * 100, lang, 1).replace("\u200e", "") for r in used]
+                if key == "hash:384":
+                    percent = ["0"]
+                self.assertEqual(re.findall(r"\d+/\d+", cells[4]), fired, name)
+                self.assertEqual(re.findall(r"([\d.,]+)%", cells[4]), percent, name)
+                parity = {"hash:32": f["parity_hash32"], "onnx:384": f["parity_onnx"]}.get(key)
+                shown = [] if parity is None else [mb.fmt(parity, lang, 3).replace("\u200e", "")]
+                self.assertEqual(re.findall(r"\*p\* = ([\d.,]+\d)", cells[4]), shown, name)
+                self.assertEqual("ONNX" in cells[0], key == "onnx:384", name)
+                self.assertIn(f"*d* = {row['dim']}", cells[0], name)
+            theta = mb.fmt(0.1, lang, 2).replace("\u200e", "")
+            self.assertRegex(text, r"\|[^|\n]*θ = " + re.escape(theta) + r"[^|\n]*\|\n\|[-:]", name)
 
     def test_seal_tests_and_instance_numbers(self) -> None:
         f = mb.measure()

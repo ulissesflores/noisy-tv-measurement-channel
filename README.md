@@ -22,7 +22,7 @@
 > [!IMPORTANT]
 > **Finding.** With the same prompt sampled again and again at temperature 0.8, a clean-room *d* = 32 embedder that hashes
 > the whole text moved the retrieval score by **2.211**× one day of recency decay (RMS). A semantic encoder (*d* = 384) moved
-> it by **0.576**×. In a convenience sample of **8** public agent-memory codebases, none states a gate in units of its
+> it by **0.576**×. In a convenience sample of **8** public agent-memory codebases, none states a threshold in units of its
 > own noise floor (a "none" bounded by a four-term search).
 
 > [!WARNING]
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="2.211× one day of recency decay: noise floor of the score (hash, d=32); 15.3% / 8.1% of pairs reach a 0.10 threshold by resampling alone (hash, d=32); 0.576 of a day of decay: same floor, semantic encoder (ONNX, d=384); 0/8 audited memory codebases state the threshold in units of their noise floor" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="2.211× one day of recency decay: noise floor of the score (hash, d=32); 15.3% / 8.1% of pairs reach a 0.10 threshold by resampling alone (hash, d=32); 0.576 of a day of decay: same floor, semantic encoder (ONNX, d=384); 0/8 audited memory codebases state a threshold in units of their noise floor" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Replication package for the paper *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -134,8 +134,7 @@ none of the 8 audited systems states its gate in units of the floor.
 does not demonstrate it. Nothing about embedding anisotropy, hubness or the all-but-the-top lineage is new here; Section
 3 of the paper draws that boundary reference by reference. The headline numbers are computed under a **post-data
 amendment** to the measurand and are exploratory rather than pre-registered. The audit is a convenience sample, not a
-census; its "none" is bounded by four search terms, and LangChain, LlamaIndex and AutoGPT were not swept. One host, one
-production embedder, one encoder family, one frozen vault: every interval is conditional on that vault.
+census; its "none" is bounded by four search terms, and LangChain, LlamaIndex and AutoGPT were not swept. One host, one whole-text hash, one encoder family, one frozen vault: every interval is conditional on that vault.
 
 **Frozen.** The corpora were generated once, by the engine pinned in the pre-registration's amended engine line, and are
 read as bytes: re-deriving calls no API. Raw generated text of the measured instance is never published, only
@@ -145,9 +144,10 @@ schema-contracted numeric derivatives, with the SHA-256 of every private origina
 
 The question came out of a running system: a private autonomous-agent codebase whose production retrieval instrument is a
 feature-hashing embedder at *d* = 32, and whose source records a measured cosine noise of σ = 0.177 against 0.108
-for one day of decay (as that instance measures it) and 0.100 for one importance point. That instance is **corroboration, not the anchor**: the
-clean-room harness in this repository measures 0.1795 for the same instrument family without access to the private
-code. The instance contributes sanitized numeric derivatives only
+for one day of decay (as that instance measures it) and 0.100 for one importance point. That instance is where the
+question came from. The harness here hashes the whole text, not its features: it measures 0.1795 without access to the
+private code and does not reproduce that instrument. The paper calls the harness instrument feature hashing; the code
+that ran hashes the whole text. The instance contributes sanitized numeric derivatives only
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), whitelist fail-closed schema in
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), each one cleared by human inspection before sealing. The earlier
 public software artifact of that instance is archived at

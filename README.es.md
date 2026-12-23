@@ -21,9 +21,9 @@
 
 > [!IMPORTANT]
 > **Hallazgo.** Con el mismo prompt muestreado una y otra vez a temperatura 0,8, un embedder de sala limpia con *d* = 32, que
-> aplica hash al texto completo, movió la puntuación de recuperación **2,211**× un día de decaimiento de recencia (RMS). Un
-> encoder semántico (*d* = 384) la movió **0,576**×. En una muestra de conveniencia de **8** bases de código públicas de memoria
-> de agentes, ninguna expresa un gate en unidades de su propio piso de ruido (un «ninguna» acotado a una búsqueda de cuatro términos).
+> aplica hash al texto completo, movió la puntuación de recuperación en **2,211**× un día de decaimiento de recencia (RMS). Un
+> encoder semántico (*d* = 384) la movió en **0,576**×. En una muestra de conveniencia de **8** bases de código públicas de memoria
+> de agentes, ninguna expresa un umbral en unidades de su propio piso de ruido (un «ninguna» acotado a una búsqueda de cuatro términos).
 
 > [!WARNING]
 > **Alcance.** Un acervo de 60 notas, un estímulo, una máquina. El mensurando se fijó en una enmienda posterior
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="2,211× un día de decaimiento de recencia: piso de ruido, hash d=32; 15,3% / 8,1% de los pares alcanzan el umbral 0,10 por puro remuestreo (hash, d=32); 0,576 de un día de decaimiento: mismo piso, encoder semántico (ONNX, d=384); 0/8 bases de memoria auditadas dan el umbral en unidades de su piso de ruido" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="2,211× un día de decaimiento de recencia: piso de ruido, hash d=32; 15,3% / 8,1% de los pares alcanzan el umbral 0,10 por puro remuestreo (hash, d=32); 0,576 de un día de decaimiento: mismo piso, encoder semántico (ONNX, d=384); 0/8 bases de memoria auditadas dan un umbral en unidades de su piso de ruido" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Paquete de replicación del artículo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -138,7 +138,7 @@ hipótesis, no la demuestra. Nada sobre anisotropía de embeddings, hubness o el
 Sección 3 del artículo traza esa frontera referencia por referencia. Las cifras principales se calculan bajo una
 **enmienda posterior a los datos** al mensurando y son exploratorias, no prerregistradas. La auditoría es una muestra de
 conveniencia, no un censo; su «ninguna» está acotada a cuatro términos de búsqueda, y LangChain, LlamaIndex y AutoGPT no
-se barrieron. Una máquina, un embedder de producción, una familia de encoder, un acervo congelado: todo intervalo es
+se barrieron. Una máquina, un hash del texto completo, una familia de encoder, un acervo congelado: todo intervalo es
 condicional a ese acervo.
 
 **Congelado.** Los corpus se generaron una vez, con el motor fijado en la línea de motor enmendada del prerregistro,
@@ -151,8 +151,9 @@ de la ejecución.
 La pregunta salió de un sistema en funcionamiento: una base de código privada de agente autónomo cuyo instrumento de
 recuperación en producción es un embedder de hashing de características con *d* = 32, y cuyo código fuente registra un
 ruido de coseno medido de σ = 0,177 frente a 0,108 de un día de decaimiento (según la propia instancia) y 0,100 de un punto de importancia.
-Esa instancia es **corroboración, no el ancla**: el arnés de sala limpia de este repositorio mide 0,1795 para la misma
-familia de instrumento, sin acceso al código privado. La instancia aporta solo derivados numéricos higienizados
+Esa instancia es el origen de la pregunta. El arnés de aquí aplica hash al texto completo, no a sus características: mide
+0,1795 sin acceso al código privado y no reproduce aquel instrumento. El artículo llama hashing de características al
+instrumento del arnés; el código que se ejecutó aplica hash al texto completo. La instancia aporta solo derivados numéricos higienizados
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), esquema que solo admite campos autorizados y rechaza los datos si falla la validación en
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), cada uno liberado por inspección humana antes del sello. El
 artefacto de software público anterior de esa instancia está archivado en

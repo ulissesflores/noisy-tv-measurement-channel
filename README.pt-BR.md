@@ -23,7 +23,7 @@
 > **Achado.** Com o mesmo prompt amostrado repetidas vezes à temperatura 0,8, um embedder de sala limpa com *d* = 32, que
 > faz hash do texto inteiro, moveu o score de recuperação em **2,211**× um dia de decaimento de recência (RMS). Um encoder
 > semântico (*d* = 384) o moveu em **0,576**×. Numa amostra de conveniência de **8** bases de código públicas de memória de
-> agentes, nenhuma expressa um gate em unidades do próprio piso de ruído (um "nenhuma" limitado a uma busca de quatro termos).
+> agentes, nenhuma expressa um limiar em unidades do próprio piso de ruído (um "nenhuma" limitado a uma busca de quatro termos).
 
 > [!WARNING]
 > **Escopo.** Um cofre de 60 notas, um estímulo, uma máquina. O mensurando foi fixado numa emenda pós-dados
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="2,211× um dia de decaimento de recência: piso de ruído do score (hash, d=32); 15,3% / 8,1% dos pares atingem o limiar de 0,10 só por reamostragem (hash, d=32); 0,576 de um dia de decaimento: mesmo piso, encoder semântico (ONNX, d=384); 0/8 bases de memória auditadas exprimem o limiar em unidades do seu piso de ruído" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="2,211× um dia de decaimento de recência: piso de ruído do score (hash, d=32); 15,3% / 8,1% dos pares atingem o limiar de 0,10 só por reamostragem (hash, d=32); 0,576 de um dia de decaimento: mesmo piso, encoder semântico (ONNX, d=384); 0/8 bases de memória auditadas exprimem um limiar em unidades do seu piso de ruído" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Pacote de replicação do artigo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -134,8 +134,7 @@ igual a um ponto de importância dispara só por reamostragem a uma taxa incompa
 testável, não a demonstra. Nada sobre anisotropia de embeddings, hubness ou a linhagem all-but-the-top é novo aqui; a
 Seção 3 do artigo traça essa fronteira referência por referência. Os números principais são calculados sob uma **emenda
 pós-dados** ao mensurando e são exploratórios, não pré-registrados. A auditoria é amostra de conveniência, não censo; o
-seu "nenhuma" é limitado a quatro termos de busca, e LangChain, LlamaIndex e AutoGPT não foram varridos. Uma máquina, um
-embedder de produção, uma família de encoder, um cofre congelado: todo intervalo é condicional a esse cofre.
+seu "nenhuma" é limitado a quatro termos de busca, e LangChain, LlamaIndex e AutoGPT não foram varridos. Uma máquina, um hash do texto inteiro, uma família de encoder, um cofre congelado: todo intervalo é condicional a esse cofre.
 
 **Congelado.** Os corpora foram gerados uma vez, pelo motor fixado na linha de motor emendada do pré-registro, e são
 lidos como bytes: re-derivar não chama nenhuma API. O texto bruto gerado pela instância medida nunca é publicado, só
@@ -146,8 +145,9 @@ derivados numéricos com esquema com contrato verificável, com o SHA-256 de cad
 A pergunta saiu de um sistema em funcionamento: uma base de código privada de agente autônomo cujo instrumento de
 recuperação em produção é um embedder de hashing de atributos com *d* = 32, e cujo código-fonte registra um ruído de
 cosseno medido de σ = 0,177 contra 0,108 de um dia de decaimento (na medida da própria instância) e 0,100 de um ponto de importância. Essa
-instância é **corroboração, não a âncora**: o arcabouço de sala limpa deste repositório mede 0,1795 para a mesma
-família de instrumento, sem acesso ao código privado. A instância contribui só com derivados numéricos higienizados
+instância é a origem da pergunta. O arcabouço daqui faz hash do texto inteiro, não dos atributos: mede 0,1795 sem acesso
+ao código privado e não reproduz aquele instrumento. O artigo chama o instrumento do arcabouço de hashing de atributos; o
+código que rodou faz hash do texto inteiro. A instância contribui só com derivados numéricos higienizados
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), esquema que só aceita campos explicitamente autorizados e rejeita os dados em caso de falha na validação em
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), cada um liberado por inspeção humana antes do selo. O artefato
 de software público anterior dessa instância está arquivado em

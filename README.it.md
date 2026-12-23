@@ -23,7 +23,7 @@
 > **Risultato.** Con lo stesso prompt campionato più volte a temperatura 0,8, un embedder in sala pulita con *d* = 32, che
 > calcola l'hash dell'intero testo, ha spostato il punteggio di recupero di **2,211**× un giorno di decadimento di recenza (RMS).
 > Un encoder semantico (*d* = 384) lo ha spostato di **0,576**×. In un campione di convenienza di **8** basi di codice pubbliche di
-> memoria per agenti, nessuna esprime un gate in unità del proprio rumore di fondo (un «nessuna» limitato a una ricerca con quattro termini).
+> memoria per agenti, nessuna esprime una soglia in unità del proprio rumore di fondo (un «nessuna» limitato a una ricerca con quattro termini).
 
 > [!WARNING]
 > **Ambito.** Un archivio di 60 note, uno stimolo, una macchina. Il misurando è stato fissato in un emendamento
@@ -31,7 +31,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="2,211× un giorno di decadimento di recenza: rumore di fondo (hash, d=32); 15,3% / 8,1% delle coppie toccano la soglia 0,10 per solo ricampionamento (hash, d=32); 0,576 di un giorno di decadimento: stesso fondo, encoder semantico (ONNX, d=384); 0/8 basi di memoria verificate danno la soglia in unità del loro rumore di fondo" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="2,211× un giorno di decadimento di recenza: rumore di fondo (hash, d=32); 15,3% / 8,1% delle coppie toccano la soglia 0,10 per solo ricampionamento (hash, d=32); 0,576 di un giorno di decadimento: stesso fondo, encoder semantico (ONNX, d=384); 0/8 basi di memoria verificate danno una soglia in unità del loro rumore di fondo" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Pacchetto di replicazione dell'articolo *The Noisy TV in the Measurement Channel: Unbudgeted Instrument Noise in the
@@ -139,7 +139,7 @@ verificabile, non la dimostra. Nulla sull'anisotropia degli embedding, sull'hubn
 nuovo qui; la Sezione 3 dell'articolo traccia questo confine riferimento per riferimento. Le cifre principali sono
 calcolate sotto un **emendamento successivo ai dati** al misurando e sono esplorative, non preregistrate. L'audit è un
 campione di convenienza, non un censimento; il suo «nessuno» è limitato a quattro termini di ricerca, e LangChain, LlamaIndex
-e AutoGPT non sono stati esaminati. Una macchina, un embedder di produzione, una famiglia di encoder, un archivio
+e AutoGPT non sono stati esaminati. Una macchina, un hash dell'intero testo, una famiglia di encoder, un archivio
 congelato: ogni intervallo è condizionato a quell'archivio.
 
 **Congelato.** I corpus sono stati generati una volta, dal motore fissato nella riga di motore emendata della
@@ -152,8 +152,9 @@ fissato nel manifesto dell'esecuzione.
 La domanda è nata da un sistema in funzione: una base di codice privata di agente autonomo il cui strumento di
 recupero in produzione è un embedder a feature hashing con *d* = 32, e il cui codice sorgente registra un rumore di
 coseno misurato di σ = 0,177 contro 0,108 per un giorno di decadimento (misurato dall'istanza stessa) e 0,100 per un punto di importanza.
-Quell'istanza è **corroborazione, non l'ancora**: il banco di prova in sala pulita di questo repository misura 0,1795
-per la stessa famiglia di strumento, senza accesso al codice privato. L'istanza contribuisce solo con derivati numerici
+Quell'istanza è l'origine della domanda. Il banco di prova qui calcola l'hash dell'intero testo, non delle sue feature:
+misura 0,1795 senza accesso al codice privato e non riproduce quello strumento. L'articolo chiama feature hashing lo
+strumento del banco di prova; il codice eseguito calcola l'hash dell'intero testo. L'istanza contribuisce solo con derivati numerici
 sanificati ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), schema che ammette soltanto i campi autorizzati e rifiuta i dati in caso di errore di validazione in [`schema/dataset_schema.md`](schema/dataset_schema.md)), ciascuno approvato da ispezione umana prima del
 sigillo. L'artefatto software pubblico precedente di quell'istanza è archiviato in
 [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607).

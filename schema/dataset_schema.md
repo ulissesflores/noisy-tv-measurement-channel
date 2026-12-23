@@ -5,7 +5,7 @@ Two frozen families, sealed by the `data` stage of the provenance chain
 
 ## 1. Local-harness corpus and generations (`data/frozen/*.json[l]`)
 
-Produced by the sealed generation script (hosted engine, called once and then
+Produced by the sealed generation script (hosted engine; the corpus was generated once and then
 frozen; engine id, version and sampling parameters are declared in
 `data/PREREGISTRATION.md` and in the file headers). Exact per-file schemas are
 documented in the header object of each file (`schema_version`, `generator`,

@@ -82,4 +82,5 @@ existing frozen files.
 
 Two sealed files, `data/PREREGISTRATION.md` (line 63) and the docstring of
 `code/analyze_noise_floor.py` (line 9), print `0.1134`; the value is `0.1133`, as in the paper.
-No threshold or computed number changes. Sealed files are not edited.
+No threshold or computed number changes. Sealed files are not edited. The sealed extract
+`analysis/spec/B13-SPEC-2026-08-03.md` (line 47) keeps an absolute path of the machine it ran on.
