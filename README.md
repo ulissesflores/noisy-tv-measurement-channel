@@ -142,12 +142,13 @@ schema-contracted numeric derivatives, with the SHA-256 of every private origina
 
 ## The measured instance
 
-The question came out of a running system: a private autonomous-agent codebase whose production retrieval instrument is a
-feature-hashing embedder at *d* = 32, and whose source records a measured cosine noise of σ = 0.177 against 0.108
-for one day of decay (as that instance measures it) and 0.100 for one importance point. That instance is where the
-question came from. The harness here hashes the whole text, not its features: it measures 0.1795 without access to the
-private code and does not reproduce that instrument. The paper calls the harness instrument feature hashing; the code
-that ran hashes the whole text. The instance contributes sanitized numeric derivatives only
+The question came out of a private autonomous-agent codebase. Its idle loop measures memory coverage with a development
+embedder that hashes the whole text into *d* = 32 dimensions, and its source records a cosine spread of σ = 0.177 against
+0.108 for one day of decay (as that codebase measures it) and 0.100 for one importance point. Its memory retrieval does
+not use that embedder: because of this spread, it requires at least 384 dimensions. The harness here uses the same design, written
+without the private code, and measures 0.1795; any pseudo-random embedder of 32 dimensions gives about that value
+(1/√32 = 0.1768). The paper calls the embedder feature hashing and the production retrieval instrument of that system;
+both descriptions are wrong. The codebase contributes sanitized numeric derivatives only
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), whitelist fail-closed schema in
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), each one cleared by human inspection before sealing. The earlier
 public software artifact of that instance is archived at
