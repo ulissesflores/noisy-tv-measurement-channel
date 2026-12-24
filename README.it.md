@@ -149,12 +149,13 @@ fissato nel manifesto dell'esecuzione.
 
 ## L'istanza misurata
 
-La domanda è nata da un sistema in funzione: una base di codice privata di agente autonomo il cui strumento di
-recupero in produzione è un embedder a feature hashing con *d* = 32, e il cui codice sorgente registra un rumore di
-coseno misurato di σ = 0,177 contro 0,108 per un giorno di decadimento (misurato dall'istanza stessa) e 0,100 per un punto di importanza.
-Quell'istanza è l'origine della domanda. Il banco di prova qui calcola l'hash dell'intero testo, non delle sue feature:
-misura 0,1795 senza accesso al codice privato e non riproduce quello strumento. L'articolo chiama feature hashing lo
-strumento del banco di prova; il codice eseguito calcola l'hash dell'intero testo. L'istanza contribuisce solo con derivati numerici
+La domanda è nata da una base di codice privata di agente autonomo. Il suo processo inattivo misura la copertura della
+memoria con un embedder di sviluppo, che calcola l'hash dell'intero testo in *d* = 32 dimensioni, e il codice sorgente
+registra una dispersione del coseno di σ = 0,177 contro 0,108 per un giorno di decadimento (misurato dalla base stessa) e
+0,100 per un punto di importanza. Il recupero della memoria non usa quell'embedder: a causa di questa dispersione, richiede
+almeno 384 dimensioni. Il banco di prova qui usa lo stesso disegno, scritto senza il codice privato, e misura 0,1795;
+qualsiasi embedder pseudocasuale di 32 dimensioni dà circa quel valore (1/√32 = 0,1768). L'articolo chiama l'embedder
+feature hashing e strumento di recupero in produzione di quel sistema; entrambe le descrizioni sono sbagliate. La base contribuisce solo con derivati numerici
 sanificati ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), schema che ammette soltanto i campi autorizzati e rifiuta i dati in caso di errore di validazione in [`schema/dataset_schema.md`](schema/dataset_schema.md)), ciascuno approvato da ispezione umana prima del
 sigillo. L'artefatto software pubblico precedente di quell'istanza è archiviato in
 [10.5281/zenodo.21764607](https://doi.org/10.5281/zenodo.21764607).

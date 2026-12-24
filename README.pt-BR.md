@@ -142,12 +142,13 @@ derivados numéricos com esquema com contrato verificável, com o SHA-256 de cad
 
 ## A instância medida
 
-A pergunta saiu de um sistema em funcionamento: uma base de código privada de agente autônomo cujo instrumento de
-recuperação em produção é um embedder de hashing de atributos com *d* = 32, e cujo código-fonte registra um ruído de
-cosseno medido de σ = 0,177 contra 0,108 de um dia de decaimento (na medida da própria instância) e 0,100 de um ponto de importância. Essa
-instância é a origem da pergunta. O arcabouço daqui faz hash do texto inteiro, não dos atributos: mede 0,1795 sem acesso
-ao código privado e não reproduz aquele instrumento. O artigo chama o instrumento do arcabouço de hashing de atributos; o
-código que rodou faz hash do texto inteiro. A instância contribui só com derivados numéricos higienizados
+A pergunta saiu de uma base de código privada de agente autônomo. O processo ocioso dela mede a cobertura da memória com
+um embedder de desenvolvimento, que faz o hash do texto inteiro em *d* = 32 dimensões, e o código-fonte registra uma
+dispersão de cosseno de σ = 0,177 contra 0,108 de um dia de decaimento (na medida da própria base) e 0,100 de um ponto de
+importância. A recuperação da memória não usa esse embedder: por causa dessa dispersão, exige ao menos 384 dimensões. O
+arcabouço daqui usa o mesmo desenho, escrito sem o código privado, e mede 0,1795; qualquer embedder pseudoaleatório de 32
+dimensões dá cerca disso (1/√32 = 0,1768). O artigo chama o embedder de hashing de atributos e de instrumento de
+recuperação em produção daquele sistema; as duas descrições estão erradas. A base contribui só com derivados numéricos higienizados
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), esquema que só aceita campos explicitamente autorizados e rejeita os dados em caso de falha na validação em
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), cada um liberado por inspeção humana antes do selo. O artefato
 de software público anterior dessa instância está arquivado em

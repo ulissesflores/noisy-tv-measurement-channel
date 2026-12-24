@@ -148,12 +148,13 @@ de la ejecución.
 
 ## La instancia medida
 
-La pregunta salió de un sistema en funcionamiento: una base de código privada de agente autónomo cuyo instrumento de
-recuperación en producción es un embedder de hashing de características con *d* = 32, y cuyo código fuente registra un
-ruido de coseno medido de σ = 0,177 frente a 0,108 de un día de decaimiento (según la propia instancia) y 0,100 de un punto de importancia.
-Esa instancia es el origen de la pregunta. El arnés de aquí aplica hash al texto completo, no a sus características: mide
-0,1795 sin acceso al código privado y no reproduce aquel instrumento. El artículo llama hashing de características al
-instrumento del arnés; el código que se ejecutó aplica hash al texto completo. La instancia aporta solo derivados numéricos higienizados
+La pregunta salió de una base de código privada de agente autónomo. Su proceso inactivo mide la cobertura de la memoria
+con un embedder de desarrollo, que aplica hash al texto completo en *d* = 32 dimensiones, y el código fuente registra una
+dispersión del coseno de σ = 0,177 frente a 0,108 de un día de decaimiento (según la propia base) y 0,100 de un punto de
+importancia. La recuperación de la memoria no usa ese embedder: a causa de esa dispersión, exige al menos 384 dimensiones.
+El arnés de aquí usa el mismo diseño, escrito sin el código privado, y mide 0,1795; cualquier embedder pseudoaleatorio de
+32 dimensiones da cerca de ese valor (1/√32 = 0,1768). El artículo llama al embedder hashing de características e
+instrumento de recuperación en producción de aquel sistema; ambas descripciones son erróneas. La base aporta solo derivados numéricos higienizados
 ([`data/frozen/instance-evidence/`](data/frozen/instance-evidence/), esquema que solo admite campos autorizados y rechaza los datos si falla la validación en
 [`schema/dataset_schema.md`](schema/dataset_schema.md)), cada uno liberado por inspección humana antes del sello. El
 artefacto de software público anterior de esa instancia está archivado en
