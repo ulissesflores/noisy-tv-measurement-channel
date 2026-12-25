@@ -2,4 +2,4 @@
 matplotlib>=3.8
 numpy>=1.26
 onnxruntime>=1.17
-tokenizers>=0.15
+tokenizers>=1.0.0
